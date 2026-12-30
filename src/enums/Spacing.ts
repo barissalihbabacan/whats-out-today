@@ -1,0 +1,17 @@
+export enum Spacing {
+  None = "p-0",
+  Page = "px-4 sm:px-6 lg:px-10",
+  PageEnd = "pt-10 pb-14",
+  Masthead = "pt-5 pb-6",
+  Bar = "py-3",
+  Lead = "py-7",
+  Band = "pt-8 pb-10",
+  BandTitle = "pb-5",
+  Column = "pl-5 pr-4",
+  ColumnPull = "-ml-5 -mr-4",
+  Story = "py-3.5",
+  Choice = "px-2 py-1",
+  ChoicePull = "-ml-2",
+  Dot = "p-1.5",
+  Notice = "py-16",
+}

@@ -1,0 +1,165 @@
+import { Topic } from "@/enums/Topic";
+import type { Feed } from "@/types/Feed";
+
+/** Within a topic, the first source leads. */
+export const feeds: readonly Feed[] = [
+  {
+    source: "Blu-ray.com",
+    url: "https://www.blu-ray.com/rss/newreleasesfeed.xml",
+    topic: Topic.Film,
+    hasSummary: true,
+  },
+  {
+    source: "SlashFilm",
+    url: "https://www.slashfilm.com/feed/",
+    topic: Topic.Film,
+    hasSummary: true,
+  },
+  {
+    source: "What's on Netflix",
+    url: "https://www.whats-on-netflix.com/feed/",
+    topic: Topic.Television,
+    hasSummary: true,
+  },
+  {
+    source: "TVLine",
+    url: "https://tvline.com/feed/",
+    topic: Topic.Television,
+    hasSummary: true,
+  },
+  {
+    source: "Gematsu",
+    url: "https://www.gematsu.com/feed",
+    topic: Topic.Games,
+    hasSummary: true,
+  },
+  {
+    source: "Nintendo Life",
+    url: "https://www.nintendolife.com/feeds/latest",
+    topic: Topic.Games,
+    hasSummary: true,
+  },
+  {
+    source: "Stereogum",
+    url: "https://stereogum.com/feed/",
+    topic: Topic.Music,
+    hasSummary: false,
+  },
+  {
+    source: "NPR Music",
+    url: "https://feeds.npr.org/1039/rss.xml",
+    topic: Topic.Music,
+    hasSummary: true,
+  },
+  {
+    source: "Standard Ebooks",
+    url: "https://standardebooks.org/feeds/rss/new-releases",
+    topic: Topic.Books,
+    hasSummary: true,
+  },
+  {
+    source: "Literary Hub",
+    url: "https://lithub.com/feed/",
+    topic: Topic.Books,
+    hasSummary: true,
+  },
+  {
+    source: "Apple Developer",
+    url: "https://developer.apple.com/news/releases/rss/releases.rss",
+    topic: Topic.Software,
+    hasSummary: false,
+  },
+  {
+    source: "Node.js",
+    url: "https://nodejs.org/en/feed/releases.xml",
+    topic: Topic.Software,
+    hasSummary: false,
+  },
+  {
+    source: "Product Hunt",
+    url: "https://www.producthunt.com/feed",
+    topic: Topic.Software,
+    hasSummary: true,
+  },
+  {
+    source: "NPR",
+    url: "https://feeds.npr.org/1004/rss.xml",
+    topic: Topic.World,
+    hasSummary: true,
+  },
+  {
+    source: "Al Jazeera",
+    url: "https://www.aljazeera.com/xml/rss/all.xml",
+    topic: Topic.World,
+    hasSummary: true,
+    section: "/news/",
+  },
+  {
+    source: "TechCrunch",
+    url: "https://techcrunch.com/feed/",
+    topic: Topic.Technology,
+    hasSummary: true,
+  },
+  {
+    source: "Hacker News",
+    url: "https://hnrss.org/frontpage",
+    topic: Topic.Technology,
+    hasSummary: false,
+  },
+  {
+    source: "ScienceDaily",
+    url: "https://www.sciencedaily.com/rss/top/science.xml",
+    topic: Topic.Science,
+    hasSummary: true,
+  },
+  {
+    source: "NASA",
+    url: "https://www.nasa.gov/news-release/feed/",
+    topic: Topic.Science,
+    hasSummary: true,
+  },
+  {
+    source: "Quanta Magazine",
+    url: "https://www.quantamagazine.org/feed/",
+    topic: Topic.Science,
+    hasSummary: true,
+  },
+  {
+    source: "NPR Business",
+    url: "https://feeds.npr.org/1006/rss.xml",
+    topic: Topic.Business,
+    hasSummary: true,
+  },
+  {
+    source: "Al Jazeera",
+    url: "https://www.aljazeera.com/xml/rss/all.xml",
+    topic: Topic.Business,
+    hasSummary: true,
+    section: "/economy/",
+  },
+  {
+    source: "ESPN",
+    url: "https://www.espn.com/espn/rss/news",
+    topic: Topic.Sports,
+    hasSummary: true,
+  },
+  {
+    source: "Al Jazeera",
+    url: "https://www.aljazeera.com/xml/rss/all.xml",
+    topic: Topic.Sports,
+    hasSummary: true,
+    section: "/sports/",
+  },
+  {
+    source: "Colossal",
+    url: "https://www.thisiscolossal.com/feed/",
+    topic: Topic.Culture,
+    hasSummary: true,
+  },
+  {
+    source: "NPR Culture",
+    url: "https://feeds.npr.org/1008/rss.xml",
+    topic: Topic.Culture,
+    hasSummary: true,
+  },
+];

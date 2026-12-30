@@ -4,11 +4,12 @@
 
 Everything that came out today and this week, in one place. The site collects RSS feeds and lays them out like a newspaper, so you can see what is new without visiting every source.
 
-> **Status:** early. The rules below are set; the app has not been built yet.
+> **Status:** early. The first version of the site is built; it is not published yet.
 
 ## What it does
 
 - Shows what came out **today** and **this week**, collected from RSS feeds.
+- Covers two groups. **Just out:** film, TV, games, music, books and software. **In the news:** world, technology, science, business, sports and culture.
 - Lets you follow the topics you care about.
 - Looks like a newspaper. The logo is the four ink dots of colour printing: cyan, magenta, yellow and black.
 
@@ -19,6 +20,23 @@ Everything that came out today and this week, in one place. The site collects RS
 | Accounts | None in the first version. Followed topics are kept in the browser. | No sign-in, no database, and your choices stay on your device. |
 | Hosting | Cloudflare Pages, as a static site | Works while the repository is private, and server code can be added later. |
 | Updates | The site is rebuilt on a schedule, every two hours to start | About 360 builds a month, under the free limit of 500. |
+
+## Run it
+
+You need Node.js 22.18 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` reads every feed and writes the static site to `out/`. A feed that is down is logged and skipped; the build only fails when no feed answers. `npm run check` runs the types, the lint rules, the tests and the build.
+
+## Add a source
+
+Add the feed to [`src/data/feeds.ts`](src/data/feeds.ts) and give it a topic. Within a topic, the first source leads, and columns take one story from each source in turn. Set `hasSummary` to `false` when the feed's descriptions are not worth showing. For a feed that mixes sections, `section` keeps only the addresses that contain it.
+
+The site shows the headline, a short summary, the source and the time, and every link opens the original page.
 
 ## Stack
 
@@ -82,18 +100,28 @@ TypeScript is the main language; there are no `.js` or `.jsx` files under `src/`
 - An enum value is the full Tailwind class name. Tailwind scans the source text, so names built from parts, like `` `gap-${n}` ``, do not work.
 - The actual colours are defined in the `@theme` block of `globals.css`.
 
+### 7. No `max-width`
+
+- Pages fill the screen width; `max-w-*` and `container` are not used. Columns keep the lines short on wide screens.
+
 ## Folder structure
 
 ```text
 src/
   app/          layout.tsx, page.tsx, globals.css
   components/   one component per .tsx file
-  enums/        Color, Typography, Spacing, Radius, Gap
+  data/         the feeds and the topics
+  enums/        Color, Typography, Spacing, Radius, Gap and other fixed values
+  hooks/        the reader's clock and followed topics
+  lib/          reading feeds and laying out the page
   metadata/     page titles and descriptions
   types/        props types and other types
+tests/          unit tests and their sample feeds
 ```
 
 ## Example
+
+A short example of the rules, not the site's own files:
 
 `src/enums/Color.ts`
 
@@ -163,7 +191,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
 
 ## How the rules are checked
 
-`npm run check` will run all of these once the app is set up:
+`npm run check` runs all of these:
 
 | Rule | Check |
 | --- | --- |
@@ -171,6 +199,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
 | Warnings are errors | `eslint --max-warnings 0`, `tsc --noEmit` and `next build` |
 | One definition per file, no components in layouts | ESLint `no-restricted-syntax` |
 | Design values from enums | ESLint `no-restricted-syntax` (design classes in `className`, and `style`) |
+| No `max-width` | ESLint `no-restricted-syntax` |
 | File names and folders | Code review |
 
 ## License
