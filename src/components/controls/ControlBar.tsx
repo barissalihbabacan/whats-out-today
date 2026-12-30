@@ -20,7 +20,7 @@ export function ControlBar({
     <div
       className={`sticky top-0 z-10 flex flex-wrap justify-between ${Color.Page} ${Gap.Medium} ${Rule.Bottom} ${Spacing.Bar}`}
     >
-      <div role="group" aria-label="Period" className={`flex ${Gap.Tight} ${Spacing.ChoicePull}`}>
+      <div role="group" aria-label="Period" className={`flex ${Gap.Tight}`}>
         <Choice
           label="Today"
           isActive={period === Period.Today}

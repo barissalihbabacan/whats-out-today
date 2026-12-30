@@ -16,7 +16,6 @@ export enum Spacing {
   ColumnEnd = "pb-10",
   Button = "px-4 py-3",
   Choice = "px-2 py-1",
-  ChoicePull = "-ml-2",
   Dot = "p-1.5",
   Drawer = "px-5 pt-4 pb-10",
   Row = "py-2.5",
