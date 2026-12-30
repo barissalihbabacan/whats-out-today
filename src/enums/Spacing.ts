@@ -1,7 +1,7 @@
 export enum Spacing {
   None = "p-0",
   Page = "px-4 sm:px-6 lg:px-10",
-  PageEnd = "pt-10 pb-14",
+  FooterEnd = "pt-5 pb-10",
   Masthead = "pt-5 pb-6",
   Bar = "py-3",
   Lead = "py-7",
@@ -17,5 +17,8 @@ export enum Spacing {
   Choice = "px-2 py-1",
   ChoicePull = "-ml-2",
   Dot = "p-1.5",
+  Drawer = "px-5 pt-4 pb-10",
+  Row = "py-2.5",
+  FooterBand = "pt-6 pb-10",
   Notice = "py-16",
 }

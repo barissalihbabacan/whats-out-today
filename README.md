@@ -2,6 +2,8 @@
 
 # What's Out Today
 
+**English** · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
+
 Everything that came out today and this week, in one place. The site collects RSS feeds and lays them out like a newspaper, so you can see what is new without visiting every source.
 
 > **Status:** early. The first version of the site is built; it is not published yet.
@@ -10,8 +12,8 @@ Everything that came out today and this week, in one place. The site collects RS
 
 - Shows what came out **today** and **this week**, collected from RSS feeds.
 - Covers two groups. **Just out:** film, TV, games, music, books and software. **In the news:** world, AI, technology, science, business, sports and culture.
-- Opens every story on its own page, with the text its feed gives away and a link to the full story at the source.
-- Lets you follow the topics you care about.
+- Opens every story on its own page, with the opening paragraphs its feed gives away and a link to the full story at the source.
+- Lets you follow the topics you care about, from a drawer at the side of the page.
 - Looks like a newspaper. The logo is the four ink dots of colour printing: cyan, magenta, yellow and black.
 
 ## Decisions
@@ -31,19 +33,27 @@ npm install
 npm run dev
 ```
 
-`npm run dev` and `npm run build` first read every feed into `.edition/edition.json`; all pages are made from that one file. `npm run build` then writes the static site to `out/`. A feed that is down is logged and skipped; the build only fails when no feed answers. `npm run check` runs the types, the lint rules, the tests and the build.
+`npm run dev` and `npm run build` first read every feed into `.edition/edition.json`; all pages are made from that one file. `npm run build` then writes the static site to `out/`. A feed that is down is logged; the build only fails when there is no story at all. `npm run check` runs the types, the lint rules, the tests and the build.
+
+### Cache
+
+- Every feed's last good answer is kept in `.edition/feeds/`. For 15 minutes it is used without asking the feed again.
+- After that, the feed is asked only for what changed (`ETag` and `Last-Modified`).
+- When a feed is down, its last copy is used. A feed with no copy yet is left out.
+- To read everything anew, delete `.edition/feeds/`.
+- On Cloudflare Pages, [`public/_headers`](public/_headers) lets browsers keep scripts, styles and fonts for a year; their names change when their content does.
 
 ## Add a source
 
-Add the feed to [`src/data/feeds.ts`](src/data/feeds.ts) and give it a topic. Within a topic, the first source leads, and columns take one story from each source in turn. Set `hasSummary` to `false` when the feed's descriptions are not worth showing. For a feed that mixes sections, `section` keeps only the addresses that contain it.
+Add the feed to [`src/data/feeds.ts`](src/data/feeds.ts) and give it a topic. `site` is the page the footer links to. Within a topic, the first source leads, and columns take one story from each source in turn. Set `hasSummary` to `false` when the feed's descriptions are not worth showing. For a feed that mixes sections, `section` keeps only the addresses that contain it.
 
 When two feeds list the same address, the story stays with the feed that comes first.
 
-The site never copies a full article: a story page shows at most 700 characters of the feed's own summary. Story pages last as long as the story is in the paper, about a week.
+The site never copies a full article: a story page shows the opening paragraphs that the feed itself sends. When a feed sends long texts, at most half of one is shown, up to 1,500 characters. Many feeds send only a sentence or two. Story pages last as long as the story is in the paper, about a week.
 
 ## Stack
 
-TypeScript is the main language; there are no `.js` or `.jsx` files under `src/`. We always use the latest stable versions.
+Everything is TypeScript, the configuration files included; the repository has no JavaScript file. We always use the latest stable versions.
 
 | Package | Version (30 December 2026) |
 | --- | --- |
@@ -52,6 +62,8 @@ TypeScript is the main language; there are no `.js` or `.jsx` files under `src/`
 | Tailwind CSS | 4.3.5 |
 | TypeScript | 6.0.3 |
 | ESLint | 10.17.0 |
+
+**Configuration:** `eslint.config.ts` is loaded with `jiti`. Tailwind CSS runs through `@tailwindcss/turbopack`, set in `next.config.ts`, so there is no PostCSS configuration.
 
 **Why not TypeScript 7:** 7.1.2 is out, but `typescript-eslint`, which enforces the `any` ban, only supports versions below 6.1. We upgrade once it does.
 
@@ -119,6 +131,7 @@ src/
   lib/          reading feeds and laying out the page
   metadata/     page titles and descriptions
   types/        props types and other types
+public/         cache rules for Cloudflare Pages
 scripts/        writes the edition file
 tests/          unit tests and their sample feeds
 ```
@@ -199,6 +212,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
 
 | Rule | Check |
 | --- | --- |
+| TypeScript only | ESLint `no-restricted-syntax`: any `.js`, `.jsx`, `.mjs` or `.cjs` file is an error |
 | No `any` | `typescript-eslint` `strictTypeChecked` (`no-explicit-any` and `no-unsafe-*`), `noInlineConfig` |
 | Warnings are errors | `eslint --max-warnings 0`, `tsc --noEmit` and `next build` |
 | One definition per file, no components in layouts | ESLint `no-restricted-syntax` |

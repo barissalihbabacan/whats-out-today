@@ -6,6 +6,7 @@ export enum Color {
   HoverHighlight = "hover:bg-yellow",
   Followed = "bg-cyan",
   Unfollowed = "bg-newsprint",
+  Backdrop = "backdrop:bg-ink/40",
   InkCyan = "fill-cyan",
   InkMagenta = "fill-magenta",
   InkYellow = "fill-yellow",

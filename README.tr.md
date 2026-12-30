@@ -1,0 +1,227 @@
+<img src="logo.svg" alt="Dört baskı noktası: camgöbeği, macenta, sarı ve siyah" width="200">
+
+# What's Out Today
+
+[English](README.md) · **Türkçe** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
+
+Bugün ve bu hafta çıkan her şey tek bir yerde. Site, RSS kaynaklarını toplar ve bir gazete gibi dizer; böylece her kaynağı tek tek gezmeden yeni ne olduğunu görürsün.
+
+> **Durum:** erken aşama. Sitenin ilk sürümü hazır, henüz yayında değil.
+
+> Bu bir çeviridir. İki metin ayrışırsa [İngilizce README](README.md) geçerlidir.
+
+## Ne yapar
+
+- RSS kaynaklarından **bugün** ve **bu hafta** çıkanları toplayıp gösterir.
+- İki grubu kapsar. **Yeni çıkanlar (Just out):** film, dizi ve TV, oyun, müzik, kitap ve yazılım. **Haberler (In the news):** dünya, yapay zeka, teknoloji, bilim, ekonomi, spor ve kültür.
+- Her haberi kendi sayfasında açar: kaynağın RSS ile verdiği ilk paragraflar ve haberin tamamına giden bağlantı.
+- Sayfanın yanından açılan menüyle, ilgilendiğin konuları takip etmeni sağlar.
+- Gazete gibi görünür. Logo, renkli baskının dört mürekkep noktasıdır: camgöbeği, macenta, sarı ve siyah.
+
+## Kararlar
+
+| Konu | Karar | Neden |
+| --- | --- | --- |
+| Hesap | İlk sürümde yok. Takip edilen konular tarayıcıda saklanır. | Giriş yok, veritabanı yok ve seçimlerin kendi cihazında kalır. |
+| Barındırma | Statik site olarak Cloudflare Pages | Repo gizliyken de çalışır, ileride sunucu kodu eklenebilir. |
+| Güncelleme | Site belirli aralıklarla yeniden derlenir, başlangıçta iki saatte bir | Ayda yaklaşık 360 derleme, 500'lük ücretsiz sınırın altında. |
+
+## Çalıştırma
+
+Node.js 22.18 veya üzeri gerekir.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run dev` ve `npm run build` önce bütün kaynakları okuyup `.edition/edition.json` dosyasına yazar; bütün sayfalar bu tek dosyadan üretilir. `npm run build` ardından statik siteyi `out/` klasörüne yazar. Yanıt vermeyen kaynak günlüğe yazılır; derleme yalnızca hiç haber yoksa durur. `npm run check` tipleri, lint kurallarını, testleri ve derlemeyi çalıştırır.
+
+### Önbellek
+
+- Her kaynağın son geçerli yanıtı `.edition/feeds/` klasöründe tutulur. 15 dakika boyunca kaynağa yeniden sorulmadan bu kopya kullanılır.
+- Sonrasında kaynağa yalnızca neyin değiştiği sorulur (`ETag` ve `Last-Modified`).
+- Kaynak kapalıysa son kopyası kullanılır. Henüz kopyası olmayan kaynak dışarıda kalır.
+- Her şeyi baştan okumak için `.edition/feeds/` klasörünü sil.
+- Cloudflare Pages'te [`public/_headers`](public/_headers), tarayıcıların betikleri, stilleri ve yazı tiplerini bir yıl saklamasına izin verir; içerikleri değişince adları da değişir.
+
+## Kaynak ekleme
+
+Kaynağı [`src/data/feeds.ts`](src/data/feeds.ts) dosyasına ekle ve ona bir konu ver. `site`, footer'ın bağlantı verdiği sayfadır. Bir konuda ilk kaynak öne çıkar, sütunlar da sırayla her kaynaktan bir haber alır. Kaynağın açıklamaları göstermeye değmiyorsa `hasSummary` değerini `false` yap. Birkaç bölümü karıştıran kaynaklarda `section`, yalnızca o metni içeren adresleri tutar.
+
+İki kaynak aynı adresi verirse haber, listede önce gelen kaynakta kalır.
+
+Site hiçbir zaman bir yazının tamamını kopyalamaz: haber sayfası, kaynağın RSS ile kendisinin gönderdiği ilk paragrafları gösterir. Kaynak uzun metin gönderiyorsa en çok yarısı, 1.500 karaktere kadar gösterilir. Birçok kaynak yalnızca bir iki cümle gönderir. Haber sayfaları, haber gazetede kaldığı sürece, yani yaklaşık bir hafta durur.
+
+## Teknolojiler
+
+Yapılandırma dosyaları dahil her şey TypeScript'tir; repoda JavaScript dosyası yoktur. Her zaman en son kararlı sürümleri kullanırız.
+
+| Paket | Sürüm (30 Aralık 2026) |
+| --- | --- |
+| React, React DOM | 19.3.1 |
+| Next.js (App Router) | 16.5.3 |
+| Tailwind CSS | 4.3.5 |
+| TypeScript | 6.0.3 |
+| ESLint | 10.17.0 |
+
+**Yapılandırma:** `eslint.config.ts`, `jiti` ile yüklenir. Tailwind CSS, `next.config.ts` içinde ayarlanan `@tailwindcss/turbopack` ile çalışır; bu yüzden PostCSS yapılandırması yoktur.
+
+**Neden TypeScript 7 değil:** 7.1.2 çıktı, ama `any` yasağını denetleyen `typescript-eslint` yalnızca 6.1'in altındaki sürümleri destekliyor. Destek gelince geçeceğiz.
+
+**ESLint:** 9 artık desteklenmiyor ve kurulumda uyarı veriyor, bu yüzden 10 kullanıyoruz. Next.js'in kullandığı üç eklenti ESLint 10 desteğini henüz bildirmedi. O zamana kadar `package.json` içinde şu gerekir:
+
+```json
+"overrides": {
+  "eslint-plugin-import": { "eslint": "$eslint" },
+  "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
+  "eslint-plugin-react": { "eslint": "$eslint" }
+}
+```
+
+## Kod kuralları
+
+### 1. `any` yok
+
+- Açıkça yazılmış `any`, `as any` veya `any[]` kullanılmaz.
+- Dışarıdan gelen bir `any` da yayılmamalıdır: `JSON.parse` gibi sonuçları `unknown` olarak al, sonra doğrula ve daralt.
+- Kuralı `eslint-disable`, `@ts-ignore`, `@ts-expect-error` veya `@ts-nocheck` ile aşma.
+
+### 2. Uyarılar hatadır
+
+- TypeScript `strict` modda çalışır.
+- ESLint `--max-warnings 0` ile çalışır; tek bir uyarı denetimi başarısız yapar.
+- `npm install` da uyarısız biter; kullanımdan kaldırılmış paket yoktur.
+- Uyarısı veya hatası olan hiçbir şey birleştirilmez.
+
+### 3. Her dosyada tek tanım
+
+- Her dosya tek bir bileşen, enum, tip, fonksiyon veya sabit tanımlar.
+- Bir bileşenin props tipi kendi dosyasındadır.
+- Dosya, tanımının adını taşır: `Button.tsx`, `ButtonProps.ts`, `Color.ts`. Next.js'in belirlediği adlar (`layout.tsx`, `page.tsx`) istisnadır.
+
+### 4. Layout dosyaları yalnızca bileşen kullanır
+
+- `layout.tsx` veya `page.tsx` içinde bileşen tanımlanmaz. Tek tanım, Next.js'in istediği varsayılan dışa aktarımdır.
+- Bu dosyalar bileşenleri içe aktarır ve yerleştirir.
+- `metadata` kendi dosyasındadır ve yeniden dışa aktarılır.
+
+### 5. Bileşenler kendi `.tsx` dosyalarındadır
+
+- Her bileşenin `src/components/` altında kendi dosyası vardır.
+
+### 6. Tasarım değerleri enum'lardan gelir
+
+- Renkler, tipografi, boşluklar, köşe yuvarlaklıkları ve aralıklar `src/enums/` içindeki enum'lardan alınır.
+- Bileşenlerde `bg-…`, `p-…`, `rounded-…` veya `gap-…` gibi sınıflar, hex renkler, piksel değerleri veya `style` bulunmaz.
+- Enum değeri, Tailwind sınıf adının tamamıdır. Tailwind kaynak metni taradığı için `` `gap-${n}` `` gibi parçalardan kurulan adlar çalışmaz.
+- Gerçek renkler `globals.css` dosyasının `@theme` bloğunda tanımlıdır.
+
+### 7. `max-width` yok
+
+- Sayfalar ekranın tüm genişliğini doldurur; `max-w-*` ve `container` kullanılmaz. Geniş ekranlarda satırları sütunlar kısa tutar.
+
+## Klasör yapısı
+
+```text
+src/
+  app/          layout.tsx, page.tsx, globals.css
+  components/   her .tsx dosyasında bir bileşen
+  data/         kaynaklar ve konular
+  enums/        Color, Typography, Spacing, Radius, Gap ve diğer sabit değerler
+  hooks/        okuyucunun saati ve takip ettiği konular
+  lib/          kaynakları okuma ve sayfayı dizme
+  metadata/     sayfa başlıkları ve açıklamaları
+  types/        props tipleri ve diğer tipler
+public/         Cloudflare Pages için önbellek kuralları
+scripts/        edition dosyasını yazar
+tests/          birim testleri ve örnek kaynakları
+```
+
+## Örnek
+
+Kuralların kısa bir örneği; sitenin kendi dosyaları değildir:
+
+`src/enums/Color.ts`
+
+```ts
+export enum Color {
+  Accent = "bg-accent",
+  OnAccent = "text-on-accent",
+}
+```
+
+`src/types/ButtonProps.ts`
+
+```ts
+export type ButtonProps = {
+  readonly label: string;
+};
+```
+
+`src/components/button/Button.tsx`
+
+```tsx
+import { Color } from "@/enums/Color";
+import { Radius } from "@/enums/Radius";
+import { Spacing } from "@/enums/Spacing";
+import { Typography } from "@/enums/Typography";
+import type { ButtonProps } from "@/types/ButtonProps";
+
+export function Button({ label }: ButtonProps) {
+  return (
+    <button
+      type="button"
+      className={`${Color.Accent} ${Color.OnAccent} ${Typography.Label} ${Radius.Medium} ${Spacing.Medium}`}
+    >
+      {label}
+    </button>
+  );
+}
+```
+
+`src/app/page.tsx`
+
+```tsx
+import { Button } from "@/components/button/Button";
+
+export default function Page() {
+  return <Button label="Today" />;
+}
+```
+
+`src/app/layout.tsx`
+
+```tsx
+import "./globals.css";
+
+import type { RootLayoutProps } from "@/types/RootLayoutProps";
+
+export { rootMetadata as metadata } from "@/metadata/rootMetadata";
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+## Kurallar nasıl denetleniyor
+
+`npm run check` bunların hepsini çalıştırır:
+
+| Kural | Denetim |
+| --- | --- |
+| Yalnızca TypeScript | ESLint `no-restricted-syntax`: her `.js`, `.jsx`, `.mjs` veya `.cjs` dosyası hatadır |
+| `any` yok | `typescript-eslint` `strictTypeChecked` (`no-explicit-any` ve `no-unsafe-*`), `noInlineConfig` |
+| Uyarılar hatadır | `eslint --max-warnings 0`, `tsc --noEmit` ve `next build` |
+| Her dosyada tek tanım, layout'larda bileşen yok | ESLint `no-restricted-syntax` |
+| Tasarım değerleri enum'lardan | ESLint `no-restricted-syntax` (`className` içindeki tasarım sınıfları ve `style`) |
+| `max-width` yok | ESLint `no-restricted-syntax` |
+| Dosya adları ve klasörler | Kod incelemesi |
+
+## Lisans
+
+Repo herkese açılmadan önce seçilecek.

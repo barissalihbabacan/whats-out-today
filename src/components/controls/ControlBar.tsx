@@ -1,4 +1,5 @@
 import { Choice } from "@/components/controls/Choice";
+import { TopicsButton } from "@/components/controls/TopicsButton";
 import { Color } from "@/enums/Color";
 import { Gap } from "@/enums/Gap";
 import { Period } from "@/enums/Period";
@@ -7,10 +8,16 @@ import { Spacing } from "@/enums/Spacing";
 import { View } from "@/enums/View";
 import type { ControlBarProps } from "@/types/ControlBarProps";
 
-export function ControlBar({ period, view, onPeriodChange, onViewChange }: ControlBarProps) {
+export function ControlBar({
+  period,
+  view,
+  followedCount,
+  onPeriodChange,
+  onViewChange,
+}: ControlBarProps) {
   return (
     <div
-      className={`sticky top-0 z-10 flex flex-wrap justify-between ${Color.Page} ${Gap.Medium} ${Rule.Heavy} ${Rule.Bottom} ${Spacing.Bar}`}
+      className={`sticky top-0 z-10 flex flex-wrap justify-between ${Color.Page} ${Gap.Medium} ${Rule.Bottom} ${Spacing.Bar}`}
     >
       <div role="group" aria-label="Period" className={`flex ${Gap.Tight} ${Spacing.ChoicePull}`}>
         <Choice
@@ -43,6 +50,7 @@ export function ControlBar({ period, view, onPeriodChange, onViewChange }: Contr
             onViewChange(View.Following);
           }}
         />
+        <TopicsButton label={followedCount > 0 ? `Topics (${String(followedCount)})` : "Topics"} />
       </div>
     </div>
   );

@@ -1,1 +1,1 @@
-export const excerptLength = 700;
+export const excerptLength = 1500;

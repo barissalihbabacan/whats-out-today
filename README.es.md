@@ -1,0 +1,227 @@
+<img src="logo.svg" alt="Cuatro puntos de impresión: cian, magenta, amarillo y negro" width="200">
+
+# What's Out Today
+
+[English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español**
+
+Todo lo que ha salido hoy y esta semana, en un solo lugar. El sitio reúne fuentes RSS y las compone como un periódico, para que veas las novedades sin visitar cada fuente.
+
+> **Estado:** inicial. La primera versión del sitio está hecha, pero todavía no está publicada.
+
+> Esto es una traducción. Si hay diferencias, vale el [README en inglés](README.md).
+
+## Qué hace
+
+- Muestra lo que ha salido **hoy** y **esta semana**, reunido de fuentes RSS.
+- Abarca dos grupos. **Novedades (Just out):** cine, televisión, juegos, música, libros y software. **Noticias (In the news):** mundo, IA, tecnología, ciencia, economía, deportes y cultura.
+- Abre cada noticia en su propia página, con los primeros párrafos que ofrece la fuente y un enlace a la noticia completa en el sitio original.
+- Te permite seguir los temas que te interesan, desde un panel que se abre en el lateral de la página.
+- Parece un periódico. El logotipo son los cuatro puntos de tinta de la impresión en color: cian, magenta, amarillo y negro.
+
+## Decisiones
+
+| Tema | Decisión | Por qué |
+| --- | --- | --- |
+| Cuentas | Ninguna en la primera versión. Los temas que sigues se guardan en el navegador. | Sin inicio de sesión, sin base de datos, y tus elecciones se quedan en tu dispositivo. |
+| Alojamiento | Cloudflare Pages, como sitio estático | Funciona con el repositorio privado, y más adelante se puede añadir código de servidor. |
+| Actualizaciones | El sitio se vuelve a compilar de forma programada, al principio cada dos horas | Unas 360 compilaciones al mes, por debajo del límite gratuito de 500. |
+
+## Ejecutarlo
+
+Necesitas Node.js 22.18 o posterior.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run dev` y `npm run build` leen primero todas las fuentes y las guardan en `.edition/edition.json`; todas las páginas se crean a partir de ese único archivo. Después, `npm run build` escribe el sitio estático en `out/`. Si una fuente no responde, queda anotado en el registro; la compilación solo falla cuando no hay ninguna noticia. `npm run check` comprueba los tipos y las reglas de lint, y ejecuta las pruebas y la compilación.
+
+### Caché
+
+- La última respuesta válida de cada fuente se guarda en `.edition/feeds/`. Durante 15 minutos se usa sin volver a consultar la fuente.
+- Después, a la fuente solo se le pide lo que ha cambiado (`ETag` y `Last-Modified`).
+- Si una fuente no responde, se usa su última copia. Una fuente que aún no tiene copia se deja fuera.
+- Para leerlo todo de nuevo, borra `.edition/feeds/`.
+- En Cloudflare Pages, [`public/_headers`](public/_headers) permite que los navegadores guarden scripts, estilos y tipografías durante un año; sus nombres cambian cuando cambia su contenido.
+
+## Añadir una fuente
+
+Añade la fuente a [`src/data/feeds.ts`](src/data/feeds.ts) y asígnale un tema. `site` es la página a la que enlaza el pie de página. Dentro de un tema, la primera fuente va delante, y las columnas toman por turnos una noticia de cada fuente. Pon `hasSummary` en `false` cuando no merezca la pena mostrar las descripciones de la fuente. En una fuente que mezcla secciones, `section` conserva solo las direcciones que contienen ese texto.
+
+Cuando dos fuentes dan la misma dirección, la noticia se queda con la que aparece primero.
+
+El sitio nunca copia un artículo entero: la página de una noticia muestra los primeros párrafos que envía la propia fuente. Cuando una fuente envía textos largos, se muestra como máximo la mitad, hasta 1.500 caracteres. Muchas fuentes envían solo una o dos frases. Las páginas duran lo mismo que la noticia en el periódico, alrededor de una semana.
+
+## Tecnologías
+
+Todo es TypeScript, incluidos los archivos de configuración; el repositorio no tiene ningún archivo JavaScript. Usamos siempre las últimas versiones estables.
+
+| Paquete | Versión (30 de diciembre de 2026) |
+| --- | --- |
+| React, React DOM | 19.3.1 |
+| Next.js (App Router) | 16.5.3 |
+| Tailwind CSS | 4.3.5 |
+| TypeScript | 6.0.3 |
+| ESLint | 10.17.0 |
+
+**Configuración:** `eslint.config.ts` se carga con `jiti`. Tailwind CSS funciona con `@tailwindcss/turbopack`, configurado en `next.config.ts`, así que no hay configuración de PostCSS.
+
+**Por qué no TypeScript 7:** ya salió la 7.1.2, pero `typescript-eslint`, que hace cumplir la prohibición de `any`, solo admite versiones inferiores a la 6.1. Actualizaremos en cuanto la admita.
+
+**ESLint:** la versión 9 ya no tiene soporte y muestra un aviso al instalarla, por eso usamos la 10. Tres plugins de los que depende Next.js aún no han declarado compatibilidad con ESLint 10. Hasta que lo hagan, `package.json` necesita:
+
+```json
+"overrides": {
+  "eslint-plugin-import": { "eslint": "$eslint" },
+  "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
+  "eslint-plugin-react": { "eslint": "$eslint" }
+}
+```
+
+## Reglas de código
+
+### 1. Nada de `any`
+
+- Nada de `any` explícito, `as any` ni `any[]`.
+- Un `any` que venga de fuera tampoco debe extenderse: recibe resultados como los de `JSON.parse` como `unknown`, y después valídalos y acota su tipo.
+- No esquives la regla con `eslint-disable`, `@ts-ignore`, `@ts-expect-error` ni `@ts-nocheck`.
+
+### 2. Los avisos son errores
+
+- TypeScript funciona en modo `strict`.
+- ESLint se ejecuta con `--max-warnings 0`; un solo aviso hace fallar la comprobación.
+- `npm install` también termina sin avisos; no hay paquetes obsoletos.
+- No se fusiona nada que tenga un aviso o un error.
+
+### 3. Una definición por archivo
+
+- Cada archivo define un componente, un enum, un tipo, una función o una constante.
+- El tipo de las props de un componente tiene su propio archivo.
+- El archivo se llama como su definición: `Button.tsx`, `ButtonProps.ts`, `Color.ts`. Los nombres que fija Next.js (`layout.tsx`, `page.tsx`) son la excepción.
+
+### 4. Los archivos de layout solo usan componentes
+
+- En `layout.tsx` y `page.tsx` no se define ningún componente. La única definición es la exportación por defecto que exige Next.js.
+- Estos archivos importan componentes y los colocan.
+- `metadata` tiene su propio archivo y se reexporta.
+
+### 5. Los componentes tienen su propio archivo `.tsx`
+
+- Cada componente tiene su propio archivo en `src/components/`.
+
+### 6. Los valores de diseño vienen de enums
+
+- Los colores, la tipografía, los espaciados, los redondeos y las separaciones se importan de los enums de `src/enums/`.
+- Los componentes nunca contienen clases como `bg-…`, `p-…`, `rounded-…` o `gap-…`, ni colores hexadecimales, ni valores en píxeles, ni `style`.
+- El valor de un enum es el nombre completo de la clase de Tailwind. Tailwind analiza el texto del código, así que los nombres formados por partes, como `` `gap-${n}` ``, no funcionan.
+- Los colores en sí se definen en el bloque `@theme` de `globals.css`.
+
+### 7. Nada de `max-width`
+
+- Las páginas ocupan todo el ancho de la pantalla; no se usan `max-w-*` ni `container`. En pantallas anchas, las columnas mantienen cortas las líneas.
+
+## Estructura de carpetas
+
+```text
+src/
+  app/          layout.tsx, page.tsx, globals.css
+  components/   un componente por archivo .tsx
+  data/         las fuentes y los temas
+  enums/        Color, Typography, Spacing, Radius, Gap y otros valores fijos
+  hooks/        la hora del lector y los temas que sigue
+  lib/          lectura de las fuentes y composición de la página
+  metadata/     títulos y descripciones de las páginas
+  types/        tipos de las props y otros tipos
+public/         reglas de caché para Cloudflare Pages
+scripts/        escribe el archivo de la edición
+tests/          pruebas unitarias y sus fuentes de ejemplo
+```
+
+## Ejemplo
+
+Un ejemplo breve de las reglas, no los archivos del propio sitio:
+
+`src/enums/Color.ts`
+
+```ts
+export enum Color {
+  Accent = "bg-accent",
+  OnAccent = "text-on-accent",
+}
+```
+
+`src/types/ButtonProps.ts`
+
+```ts
+export type ButtonProps = {
+  readonly label: string;
+};
+```
+
+`src/components/button/Button.tsx`
+
+```tsx
+import { Color } from "@/enums/Color";
+import { Radius } from "@/enums/Radius";
+import { Spacing } from "@/enums/Spacing";
+import { Typography } from "@/enums/Typography";
+import type { ButtonProps } from "@/types/ButtonProps";
+
+export function Button({ label }: ButtonProps) {
+  return (
+    <button
+      type="button"
+      className={`${Color.Accent} ${Color.OnAccent} ${Typography.Label} ${Radius.Medium} ${Spacing.Medium}`}
+    >
+      {label}
+    </button>
+  );
+}
+```
+
+`src/app/page.tsx`
+
+```tsx
+import { Button } from "@/components/button/Button";
+
+export default function Page() {
+  return <Button label="Today" />;
+}
+```
+
+`src/app/layout.tsx`
+
+```tsx
+import "./globals.css";
+
+import type { RootLayoutProps } from "@/types/RootLayoutProps";
+
+export { rootMetadata as metadata } from "@/metadata/rootMetadata";
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+## Cómo se comprueban las reglas
+
+`npm run check` ejecuta todo esto:
+
+| Regla | Comprobación |
+| --- | --- |
+| Solo TypeScript | ESLint `no-restricted-syntax`: cualquier archivo `.js`, `.jsx`, `.mjs` o `.cjs` es un error |
+| Nada de `any` | `typescript-eslint` `strictTypeChecked` (`no-explicit-any` y `no-unsafe-*`), `noInlineConfig` |
+| Los avisos son errores | `eslint --max-warnings 0`, `tsc --noEmit` y `next build` |
+| Una definición por archivo, sin componentes en los layouts | ESLint `no-restricted-syntax` |
+| Valores de diseño desde enums | ESLint `no-restricted-syntax` (clases de diseño en `className`, y `style`) |
+| Nada de `max-width` | ESLint `no-restricted-syntax` |
+| Nombres de archivos y carpetas | Revisión de código |
+
+## Licencia
+
+Se elegirá antes de que el repositorio sea público.

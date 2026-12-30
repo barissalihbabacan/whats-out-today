@@ -1,5 +1,5 @@
 import type { FollowedTopics } from "@/types/FollowedTopics";
 
-export type TopicPickerProps = {
+export type TopicDrawerProps = {
   readonly followed: FollowedTopics;
 };

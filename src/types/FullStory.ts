@@ -1,6 +1,6 @@
 import type { Story } from "@/types/Story";
 
 export type FullStory = Story & {
-  /** As much of the text as the feed itself gives away. */
-  readonly excerpt: string;
+  /** The opening paragraphs, as far as the feed itself gives them away. */
+  readonly excerpt: readonly string[];
 };

@@ -1,5 +1,6 @@
 import { Logo } from "@/components/brand/Logo";
 import { Gap } from "@/enums/Gap";
+import { Rule } from "@/enums/Rule";
 import { Spacing } from "@/enums/Spacing";
 import { Typography } from "@/enums/Typography";
 import { formatDay } from "@/lib/formatDay";
@@ -8,7 +9,7 @@ import type { MastheadProps } from "@/types/MastheadProps";
 
 export function Masthead({ builtAt, clock }: MastheadProps) {
   return (
-    <header className={`flex flex-col ${Gap.Row} ${Spacing.Masthead}`}>
+    <header className={`flex flex-col ${Gap.Row} ${Rule.HeavyBottom} ${Spacing.Masthead}`}>
       <div className={`flex flex-wrap items-center justify-between ${Gap.Medium} ${Typography.Label}`}>
         <Logo />
         <p>

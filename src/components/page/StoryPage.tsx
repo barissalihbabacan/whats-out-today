@@ -1,7 +1,7 @@
 "use client";
 
+import { SiteFooter } from "@/components/footer/SiteFooter";
 import { SmallMasthead } from "@/components/masthead/SmallMasthead";
-import { SiteFooter } from "@/components/page/SiteFooter";
 import { StoryItem } from "@/components/story/StoryItem";
 import { Color } from "@/enums/Color";
 import { Columns } from "@/enums/Columns";
@@ -26,7 +26,17 @@ export function StoryPage({ builtAt, story, topic, related }: StoryPageProps) {
             <span className={Color.Strong}>{story.source}</span>{" "}
             <time dateTime={story.publishedAt}>{formatFullMoment(story.publishedAt, clock)}</time>
           </p>
-          {story.excerpt !== "" && <p className={Typography.Deck}>{story.excerpt}</p>}
+          {story.excerpt.length > 0 ? (
+            <div className={`flex flex-col ${Gap.Wide} ${Typography.Deck}`}>
+              {story.excerpt.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          ) : (
+            <p className={`${Typography.Deck} ${Color.Faded}`}>
+              {story.source} sends only the headline in its feed.
+            </p>
+          )}
           <a href={story.url} className={`${Typography.Control} ${Color.Highlight} ${Spacing.Button}`}>
             Read the full story at {story.source}
           </a>

@@ -1,9 +1,10 @@
-import { excerptLength } from "@/lib/excerptLength";
 import { readDate } from "@/lib/readDate";
+import { readExcerpt } from "@/lib/readExcerpt";
 import { readLink } from "@/lib/readLink";
 import { readText } from "@/lib/readText";
 import { shorten } from "@/lib/shorten";
 import { summaryLength } from "@/lib/summaryLength";
+import { toParagraphs } from "@/lib/toParagraphs";
 import { toPlainText } from "@/lib/toPlainText";
 import { toRecord } from "@/lib/toRecord";
 import { toSlug } from "@/lib/toSlug";
@@ -21,18 +22,17 @@ export function readStory(value: unknown, feed: Feed): FullStory | undefined {
     return undefined;
   }
 
-  const text = feed.hasSummary
-    ? toPlainText(
-        readText(entry.description) || readText(entry.summary) || readText(entry.content),
-      )
+  const excerpt = feed.hasSummary ? readExcerpt(entry) : [];
+  const description = feed.hasSummary
+    ? toParagraphs(readText(entry.description) || readText(entry.summary)).join(" ")
     : "";
 
   return {
     slug: toSlug(title, url),
     title,
     url,
-    summary: shorten(text, summaryLength),
-    excerpt: shorten(text, excerptLength),
+    summary: shorten(description || excerpt.join(" "), summaryLength),
+    excerpt,
     source: feed.source,
     topic: feed.topic,
     publishedAt,

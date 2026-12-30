@@ -1,13 +1,14 @@
 "use client";
 
 import { ControlBar } from "@/components/controls/ControlBar";
-import { TopicPicker } from "@/components/controls/TopicPicker";
+import { TopicDrawer } from "@/components/controls/TopicDrawer";
+import { TopicsButton } from "@/components/controls/TopicsButton";
+import { SiteFooter } from "@/components/footer/SiteFooter";
 import { Masthead } from "@/components/masthead/Masthead";
 import { Band } from "@/components/page/Band";
 import { LeadBand } from "@/components/page/LeadBand";
 import { Notice } from "@/components/page/Notice";
 import { QuietTopics } from "@/components/page/QuietTopics";
-import { SiteFooter } from "@/components/page/SiteFooter";
 import { topics } from "@/data/topics";
 import { Period } from "@/enums/Period";
 import { Spacing } from "@/enums/Spacing";
@@ -35,11 +36,19 @@ export function FrontPage({ headlines }: FrontPageProps) {
   return (
     <div className={`min-h-dvh ${Spacing.Page}`}>
       <Masthead builtAt={headlines.builtAt} clock={clock} />
-      <ControlBar period={period} view={view} onPeriodChange={setPeriod} onViewChange={setView} />
-      <TopicPicker followed={followed} />
+      <ControlBar
+        period={period}
+        view={view}
+        followedCount={followed.topics.size}
+        onPeriodChange={setPeriod}
+        onViewChange={setView}
+      />
+      <TopicDrawer followed={followed} />
       <main>
         {shownTopics.length === 0 && (
-          <Notice message="You are not following a topic yet. Pick a few from the list above." />
+          <Notice message="You are not following a topic yet.">
+            <TopicsButton label="Choose topics" isHighlighted />
+          </Notice>
         )}
         {layout.lead !== undefined && (
           <LeadBand lead={layout.lead} seconds={layout.seconds} clock={clock} />

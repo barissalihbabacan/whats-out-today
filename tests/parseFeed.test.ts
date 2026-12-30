@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { parseFeed } from "@/lib/parseFeed";
 import { atomSample } from "./fixtures/atomSample";
+import { fullTextSample } from "./fixtures/fullTextSample";
 import { rssSample } from "./fixtures/rssSample";
 import { testFeed } from "./fixtures/testFeed";
 
@@ -11,7 +12,7 @@ test("reads RSS, decodes text and drops entries without a date or a safe link", 
       title: "Tom & Jerry\u2019s return",
       url: "https://example.com/a?x=1&copy=2",
       summary: "First & foremost. Second.",
-      excerpt: "First & foremost. Second.",
+      excerpt: ["First & foremost.", "Second."],
       source: "Test Source",
       topic: "books",
       publishedAt: "2026-12-22T18:00:00.000Z",
@@ -27,4 +28,27 @@ test("reads Atom and picks the page link and the published date", () => {
 
 test("leaves the summary out when the feed has no useful one", () => {
   expect(parseFeed(atomSample, { ...testFeed, hasSummary: false })[0]?.summary).toBe("");
+});
+
+test("takes the fuller text of the feed, without menus, credits and scripts", () => {
+  const [story] = parseFeed(fullTextSample, testFeed);
+
+  expect(story?.summary).toBe("The short version.");
+  expect(story?.excerpt).toEqual(["The first full paragraph of the story.", "The second one says a little more."]);
+});
+
+test("cuts a full article to its opening paragraphs", () => {
+  const long = fullTextSample.replace("The second one", "The second one ".repeat(200));
+  const excerpt = parseFeed(long, testFeed)[0]?.excerpt ?? [];
+
+  expect(excerpt).toHaveLength(2);
+  expect(excerpt.join("").length).toBeLessThanOrEqual(1501);
+});
+
+test("shows at most half of a short article", () => {
+  const article = fullTextSample.replace("The second one", "The second one ".repeat(50));
+  const excerpt = parseFeed(article, testFeed)[0]?.excerpt ?? [];
+
+  expect(excerpt.join("").length).toBeGreaterThan(300);
+  expect(excerpt.join("").length).toBeLessThan(420);
 });

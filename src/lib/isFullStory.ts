@@ -11,10 +11,11 @@ export function isFullStory(value: unknown): value is FullStory {
       story.title,
       story.url,
       story.summary,
-      story.excerpt,
       story.source,
       story.publishedAt,
     ].every((field) => typeof field === "string") &&
+    Array.isArray(story.excerpt) &&
+    story.excerpt.every((paragraph) => typeof paragraph === "string") &&
     topics.some((topic) => topic.id === story.topic)
   );
 }

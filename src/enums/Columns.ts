@@ -3,5 +3,6 @@ export enum Columns {
   Three = "grid-cols-1 sm:grid-cols-2 md:grid-cols-3",
   Four = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
   Six = "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6",
+  Directory = "grid-cols-2 md:grid-cols-4 xl:grid-cols-7",
   Seven = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7",
 }

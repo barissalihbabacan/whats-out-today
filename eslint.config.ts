@@ -21,19 +21,22 @@ const designMessage = "Design values come from the enums in src/enums.";
 export default defineConfig([
   ...nextVitals,
   {
-    files: ["src/**/*.{ts,tsx}", "tests/**/*.ts", "scripts/**/*.ts"],
+    files: ["**/*.{ts,tsx}"],
     extends: [tseslint.configs.strictTypeChecked],
     languageOptions: {
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
     linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: "error" },
     rules: {
-      "no-restricted-syntax": ["error", oneDefinition, noMaxWidth],
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true },
       ],
     },
+  },
+  {
+    files: ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"],
+    rules: { "no-restricted-syntax": ["error", oneDefinition, noMaxWidth] },
   },
   {
     files: ["src/**/*.tsx"],
@@ -52,6 +55,12 @@ export default defineConfig([
         { selector: "JSXAttribute[name.name='style']", message: designMessage },
         noMaxWidth,
       ],
+    },
+  },
+  {
+    files: ["**/*.{js,jsx,mjs,cjs}"],
+    rules: {
+      "no-restricted-syntax": ["error", { selector: "Program", message: "TypeScript only: no JavaScript files." }],
     },
   },
   globalIgnores([".next/**", "out/**", ".edition/**", "next-env.d.ts"]),

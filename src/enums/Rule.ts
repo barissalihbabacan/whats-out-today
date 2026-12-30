@@ -5,5 +5,6 @@ export enum Rule {
   Bottom = "border-b border-ink",
   Hairline = "border-t border-line",
   Column = "border-l border-line",
-  Dot = "border border-ink",
+  Edge = "border-l-4 border-ink",
+  Outline = "border border-ink",
 }
