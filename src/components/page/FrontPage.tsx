@@ -1,5 +1,6 @@
 "use client";
 
+import { AdSlot } from "@/components/ads/AdSlot";
 import { ControlBar } from "@/components/controls/ControlBar";
 import { TopicDrawer } from "@/components/controls/TopicDrawer";
 import { TopicsButton } from "@/components/controls/TopicsButton";
@@ -10,6 +11,7 @@ import { LeadBand } from "@/components/page/LeadBand";
 import { Notice } from "@/components/page/Notice";
 import { QuietTopics } from "@/components/page/QuietTopics";
 import { topics } from "@/data/topics";
+import { AdPlacement } from "@/enums/AdPlacement";
 import { Period } from "@/enums/Period";
 import { Spacing } from "@/enums/Spacing";
 import { TopicGroup } from "@/enums/TopicGroup";
@@ -51,13 +53,17 @@ export function FrontPage({ headlines }: FrontPageProps) {
           </Notice>
         )}
         {layout.lead !== undefined && (
-          <LeadBand lead={layout.lead} seconds={layout.seconds} clock={clock} />
+          <>
+            <LeadBand lead={layout.lead} seconds={layout.seconds} clock={clock} />
+            <AdSlot placement={AdPlacement.Front} hasInvitation />
+          </>
         )}
         <Band
           title="Just out"
           sections={layout.sections.filter((section) => section.topic.group === TopicGroup.Releases)}
           clock={clock}
         />
+        <AdSlot placement={AdPlacement.Middle} />
         <Band
           title="In the news"
           sections={layout.sections.filter((section) => section.topic.group === TopicGroup.News)}

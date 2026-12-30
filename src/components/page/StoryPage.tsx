@@ -1,8 +1,10 @@
 "use client";
 
+import { AdSlot } from "@/components/ads/AdSlot";
 import { SiteFooter } from "@/components/footer/SiteFooter";
 import { SmallMasthead } from "@/components/masthead/SmallMasthead";
 import { StoryItem } from "@/components/story/StoryItem";
+import { AdPlacement } from "@/enums/AdPlacement";
 import { Color } from "@/enums/Color";
 import { Columns } from "@/enums/Columns";
 import { Gap } from "@/enums/Gap";
@@ -52,6 +54,7 @@ export function StoryPage({ builtAt, story, topic, related }: StoryPageProps) {
           </aside>
         )}
       </main>
+      <AdSlot placement={AdPlacement.Story} hasInvitation />
       <SiteFooter />
     </div>
   );

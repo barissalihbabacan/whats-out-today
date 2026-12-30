@@ -54,6 +54,15 @@ Führen zwei Feeds dieselbe Adresse, bleibt der Beitrag bei dem Feed, der zuerst
 
 Die Website kopiert nie einen ganzen Artikel: Eine Beitragsseite zeigt die ersten Absätze, die der Feed selbst sendet. Sendet ein Feed lange Texte, wird höchstens die Hälfte gezeigt, bis zu 1.500 Zeichen. Viele Feeds senden nur ein oder zwei Sätze. Beitragsseiten bleiben so lange, wie der Beitrag in der Zeitung steht, etwa eine Woche.
 
+## Werbung und Sponsoren
+
+Es gibt drei Plätze für Werbung: unter den wichtigsten Beiträgen, zwischen den beiden Gruppen auf der Titelseite und unter jedem Beitrag. Ein leerer Platz lädt Sponsoren ein oder bleibt verborgen.
+
+- **Anzeige schalten:** Trage sie in [`src/data/ads.ts`](src/data/ads.ts) ein. Sie erscheint als Text, ist als Anzeige gekennzeichnet, und ihr Link erhält UTM-Parameter, damit der Sponsor die Besuche sieht. Links zu Nachrichtenquellen erhalten keine.
+- **Sponsorenformular:** `/sponsor` sendet an [`functions/api/sponsor.ts`](functions/api/sponsor.ts), eine Cloudflare Pages Function. Sie bewahrt Nachrichten ein Jahr lang in einem KV-Namespace auf, der als `SPONSOR_REQUESTS` eingebunden ist. Unter `npm run dev` laufen keine Functions, deshalb meldet das Formular dort, dass es nicht senden konnte. Zum Ausprobieren: `npm run build`, dann `npx wrangler pages dev out --kv SPONSOR_REQUESTS`.
+- **Werbenetzwerke:** Ihre Skripte setzen meist Cookies. Hole vor dem Einbau die Einwilligung der Leser ein und ändere den Footer, der sagt, dass es kein Tracking gibt.
+- **Quellen:** Manche Verlage erlauben ihre Feeds nur für nicht kommerzielle Zwecke. Prüfe die Bedingungen jeder Quelle, bevor die Website Werbung zeigt.
+
 ## Technik
 
 Alles ist TypeScript, auch die Konfigurationsdateien; das Repository enthält keine JavaScript-Datei. Wir verwenden immer die neuesten stabilen Versionen.
@@ -138,6 +147,7 @@ src/
   types/        Props-Typen und andere Typen
 public/         Cache-Regeln für Cloudflare Pages
 scripts/        schreibt die Edition-Datei
+functions/      nimmt das Sponsorenformular auf Cloudflare Pages entgegen
 tests/          Unit-Tests und ihre Beispiel-Feeds
 ```
 

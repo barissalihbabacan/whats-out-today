@@ -54,6 +54,15 @@ Cuando dos fuentes dan la misma dirección, la noticia se queda con la que apare
 
 El sitio nunca copia un artículo entero: la página de una noticia muestra los primeros párrafos que envía la propia fuente. Cuando una fuente envía textos largos, se muestra como máximo la mitad, hasta 1.500 caracteres. Muchas fuentes envían solo una o dos frases. Las páginas duran lo mismo que la noticia en el periódico, alrededor de una semana.
 
+## Anuncios y patrocinadores
+
+Hay tres espacios para anuncios: debajo de las noticias principales, entre los dos grupos de la portada y debajo de cada noticia. Un espacio vacío invita a los patrocinadores o queda oculto.
+
+- **Publicar un anuncio:** añádelo a [`src/data/ads.ts`](src/data/ads.ts). Se muestra como texto, marcado como publicidad, y su enlace recibe parámetros UTM para que el patrocinador vea las visitas. Los enlaces a las fuentes de noticias no los llevan.
+- **Formulario de patrocinio:** `/sponsor` envía a [`functions/api/sponsor.ts`](functions/api/sponsor.ts), una Cloudflare Pages Function. Guarda los mensajes durante un año en un espacio KV vinculado como `SPONSOR_REQUESTS`. `npm run dev` no ejecuta funciones, así que allí el formulario avisa de que no pudo enviar. Para probarlo, ejecuta `npm run build` y después `npx wrangler pages dev out --kv SPONSOR_REQUESTS`.
+- **Redes de anuncios:** sus scripts suelen instalar cookies. Antes de añadir uno, pide el consentimiento de los lectores y cambia el pie de página, que dice que no hay rastreo.
+- **Fuentes:** algunos editores permiten sus fuentes solo para uso no comercial. Revisa las condiciones de cada una antes de que el sitio lleve anuncios.
+
 ## Tecnologías
 
 Todo es TypeScript, incluidos los archivos de configuración; el repositorio no tiene ningún archivo JavaScript. Usamos siempre las últimas versiones estables.
@@ -138,6 +147,7 @@ src/
   types/        tipos de las props y otros tipos
 public/         reglas de caché para Cloudflare Pages
 scripts/        escribe el archivo de la edición
+functions/      recibe el formulario de patrocinio en Cloudflare Pages
 tests/          pruebas unitarias y sus fuentes de ejemplo
 ```
 

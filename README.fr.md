@@ -54,6 +54,15 @@ Quand deux flux donnent la même adresse, l'article reste avec le flux placé en
 
 Le site ne copie jamais un article entier : une page d'article montre les premiers paragraphes que le flux envoie lui-même. Quand un flux envoie des textes longs, la moitié au plus est affichée, jusqu'à 1 500 caractères. Beaucoup de flux n'envoient qu'une phrase ou deux. Les pages d'article durent aussi longtemps que l'article reste dans le journal, environ une semaine.
 
+## Publicité et sponsors
+
+Il y a trois emplacements publicitaires : sous les articles principaux, entre les deux groupes de la page d'accueil et sous chaque article. Un emplacement vide invite les sponsors ou reste masqué.
+
+- **Publier une annonce :** ajoutez-la à [`src/data/ads.ts`](src/data/ads.ts). Elle s'affiche sous forme de texte, est signalée comme publicité, et son lien reçoit des paramètres UTM pour que le sponsor voie les visites. Les liens vers les sources d'actualité n'en reçoivent pas.
+- **Formulaire pour les sponsors :** `/sponsor` envoie à [`functions/api/sponsor.ts`](functions/api/sponsor.ts), une Cloudflare Pages Function. Elle conserve les messages pendant un an dans un espace KV lié sous le nom `SPONSOR_REQUESTS`. `npm run dev` n'exécute pas de fonctions ; le formulaire y signale donc qu'il n'a pas pu envoyer. Pour l'essayer, lancez `npm run build`, puis `npx wrangler pages dev out --kv SPONSOR_REQUESTS`.
+- **Régies publicitaires :** leurs scripts déposent en général des cookies. Avant d'en ajouter un, demandez le consentement des lecteurs et modifiez le pied de page, qui dit qu'il n'y a pas de suivi.
+- **Sources :** certains éditeurs n'autorisent leurs flux que pour un usage non commercial. Vérifiez les conditions de chaque source avant d'afficher de la publicité.
+
 ## Technologies
 
 Tout est en TypeScript, y compris les fichiers de configuration ; le dépôt ne contient aucun fichier JavaScript. Nous utilisons toujours les dernières versions stables.
@@ -138,6 +147,7 @@ src/
   types/        types des props et autres types
 public/         règles de cache pour Cloudflare Pages
 scripts/        écrit le fichier d'édition
+functions/      reçoit le formulaire des sponsors sur Cloudflare Pages
 tests/          tests unitaires et leurs exemples de flux
 ```
 

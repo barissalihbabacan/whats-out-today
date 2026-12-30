@@ -10,7 +10,7 @@ import type { MastheadProps } from "@/types/MastheadProps";
 export function Masthead({ builtAt, clock }: MastheadProps) {
   return (
     <header className={`flex flex-col ${Gap.Row} ${Rule.HeavyBottom} ${Spacing.Masthead}`}>
-      <div className={`flex flex-wrap items-center justify-between ${Gap.Medium} ${Typography.Label}`}>
+      <div className={`flex flex-wrap items-center justify-between ${Gap.Medium} ${Rule.Bottom} ${Spacing.MastheadTop} ${Typography.Label}`}>
         <Logo />
         <p>
           <time dateTime={clock.today}>{formatDay(clock.today)}</time>

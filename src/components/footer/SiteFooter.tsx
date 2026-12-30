@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { FooterNote } from "@/components/footer/FooterNote";
 import { SourceDirectory } from "@/components/footer/SourceDirectory";
@@ -15,6 +16,9 @@ export function SiteFooter() {
       <div className={`grid ${Columns.Four} ${Gap.Wide} ${Spacing.FooterBand}`}>
         <FooterNote title="About this paper">
           <p>Everything that came out today and this week, in one place: the news and the new releases.</p>
+          <Link href="/sponsor" className={`${Typography.Control} underline`}>
+            Become a sponsor
+          </Link>
         </FooterNote>
         <FooterNote title="How it is made">
           <p>The site reads the RSS feeds of its sources and sets them like a newspaper. A story stays for about a week.</p>

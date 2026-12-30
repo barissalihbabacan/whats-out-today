@@ -35,7 +35,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"],
+    files: ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts", "functions/**/*.ts"],
     rules: { "no-restricted-syntax": ["error", oneDefinition, noMaxWidth] },
   },
   {

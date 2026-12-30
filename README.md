@@ -52,6 +52,15 @@ When two feeds list the same address, the story stays with the feed that comes f
 
 The site never copies a full article: a story page shows the opening paragraphs that the feed itself sends. When a feed sends long texts, at most half of one is shown, up to 1,500 characters. Many feeds send only a sentence or two. Story pages last as long as the story is in the paper, about a week.
 
+## Ads and sponsors
+
+There are three places for ads: under the top stories, between the two groups on the front page, and under every story. An empty place invites sponsors or stays hidden.
+
+- **Run an ad:** add it to [`src/data/ads.ts`](src/data/ads.ts). It is shown as text, marked as an advertisement, and its link gets UTM parameters so that the sponsor can see the visits. Links to news sources get none.
+- **Sponsor form:** `/sponsor` sends to [`functions/api/sponsor.ts`](functions/api/sponsor.ts), a Cloudflare Pages Function. It keeps messages for a year in a KV namespace bound as `SPONSOR_REQUESTS`. `npm run dev` has no functions, so there the form reports that it could not send. To try it, run `npm run build` and then `npx wrangler pages dev out --kv SPONSOR_REQUESTS`.
+- **Ad networks:** their scripts usually set cookies. Before adding one, ask readers for consent and change the footer, which says that there is no tracking.
+- **Sources:** some publishers allow their feeds for non-commercial use only. Check the terms of every source before the site carries ads.
+
 ## Stack
 
 Everything is TypeScript, the configuration files included; the repository has no JavaScript file. We always use the latest stable versions.
@@ -136,6 +145,7 @@ src/
   types/        props types and other types
 public/         cache rules for Cloudflare Pages
 scripts/        writes the edition file
+functions/      receives the sponsor form on Cloudflare Pages
 tests/          unit tests and their sample feeds
 ```
 

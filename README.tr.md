@@ -54,6 +54,15 @@ Kaynağı [`src/data/feeds.ts`](src/data/feeds.ts) dosyasına ekle ve ona bir ko
 
 Site hiçbir zaman bir yazının tamamını kopyalamaz: haber sayfası, kaynağın RSS ile kendisinin gönderdiği ilk paragrafları gösterir. Kaynak uzun metin gönderiyorsa en çok yarısı, 1.500 karaktere kadar gösterilir. Birçok kaynak yalnızca bir iki cümle gönderir. Haber sayfaları, haber gazetede kaldığı sürece, yani yaklaşık bir hafta durur.
 
+## Reklam ve sponsorluk
+
+Reklam için üç yer vardır: ana haberlerin altı, ön sayfadaki iki grubun arası ve her haberin altı. Boş yer sponsor arar ya da gizli kalır.
+
+- **Reklam yayınlama:** Reklamı [`src/data/ads.ts`](src/data/ads.ts) dosyasına ekle. Metin olarak, reklam olduğu belirtilerek gösterilir; sponsor ziyaretleri görebilsin diye bağlantısına UTM parametreleri eklenir. Haber kaynaklarına giden bağlantılara eklenmez.
+- **Sponsor formu:** `/sponsor`, bir Cloudflare Pages Function olan [`functions/api/sponsor.ts`](functions/api/sponsor.ts) dosyasına gönderir. Mesajlar, `SPONSOR_REQUESTS` adıyla bağlanan bir KV alanında bir yıl saklanır. `npm run dev` içinde fonksiyon çalışmadığı için form orada gönderemediğini söyler. Denemek için `npm run build`, ardından `npx wrangler pages dev out --kv SPONSOR_REQUESTS` çalıştır.
+- **Reklam ağları:** Betikleri genellikle çerez bırakır. Birini eklemeden önce okuyuculardan izin iste ve takip olmadığını söyleyen footer'ı değiştir.
+- **Kaynaklar:** Bazı yayıncılar kaynaklarının yalnızca ticari olmayan kullanımına izin verir. Site reklam taşımadan önce her kaynağın koşullarını kontrol et.
+
 ## Teknolojiler
 
 Yapılandırma dosyaları dahil her şey TypeScript'tir; repoda JavaScript dosyası yoktur. Her zaman en son kararlı sürümleri kullanırız.
@@ -138,6 +147,7 @@ src/
   types/        props tipleri ve diğer tipler
 public/         Cloudflare Pages için önbellek kuralları
 scripts/        edition dosyasını yazar
+functions/      Cloudflare Pages'te sponsor formunu alır
 tests/          birim testleri ve örnek kaynakları
 ```
 
