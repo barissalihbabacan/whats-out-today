@@ -17,7 +17,7 @@ export function Masthead({ builtAt, clock }: MastheadProps) {
           Updated <time dateTime={builtAt}>{formatMoment(builtAt, clock)}</time>
         </p>
       </div>
-      <h1 className={Typography.Nameplate}>What&rsquo;s Out Today</h1>
+      <h1 className={`whitespace-nowrap ${Typography.Nameplate}`}>What&rsquo;s Out Today</h1>
     </header>
   );
 }

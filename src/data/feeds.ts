@@ -1,7 +1,7 @@
 import { Topic } from "@/enums/Topic";
 import type { Feed } from "@/types/Feed";
 
-/** Within a topic, the first source leads. */
+/** Within a topic, the first source leads. An address in two feeds stays with the first one. */
 export const feeds: readonly Feed[] = [
   {
     source: "Blu-ray.com",
@@ -93,6 +93,30 @@ export const feeds: readonly Feed[] = [
     topic: Topic.World,
     hasSummary: true,
     section: "/news/",
+  },
+  {
+    source: "TechCrunch",
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/",
+    topic: Topic.ArtificialIntelligence,
+    hasSummary: true,
+  },
+  {
+    source: "OpenAI",
+    url: "https://openai.com/news/rss.xml",
+    topic: Topic.ArtificialIntelligence,
+    hasSummary: true,
+  },
+  {
+    source: "Google DeepMind",
+    url: "https://deepmind.google/blog/rss.xml",
+    topic: Topic.ArtificialIntelligence,
+    hasSummary: true,
+  },
+  {
+    source: "Hugging Face",
+    url: "https://huggingface.co/blog/feed.xml",
+    topic: Topic.ArtificialIntelligence,
+    hasSummary: false,
   },
   {
     source: "TechCrunch",

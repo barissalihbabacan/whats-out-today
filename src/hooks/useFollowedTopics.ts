@@ -1,12 +1,18 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { SavedIn } from "@/enums/SavedIn";
+import { followedTopicsKey } from "@/lib/followedTopicsKey";
 import { parseFollowedTopics } from "@/lib/parseFollowedTopics";
-import { readFollowedTopics } from "@/lib/readFollowedTopics";
-import { saveFollowedTopics } from "@/lib/saveFollowedTopics";
-import { subscribeToFollowedTopics } from "@/lib/subscribeToFollowedTopics";
+import { readSavedValue } from "@/lib/readSavedValue";
+import { saveValue } from "@/lib/saveValue";
+import { subscribeToSavedValues } from "@/lib/subscribeToSavedValues";
 import type { FollowedTopics } from "@/types/FollowedTopics";
 
 export function useFollowedTopics(): FollowedTopics {
-  const saved = useSyncExternalStore(subscribeToFollowedTopics, readFollowedTopics, () => "");
+  const saved = useSyncExternalStore(
+    subscribeToSavedValues,
+    () => readSavedValue(SavedIn.Browser, followedTopicsKey),
+    () => "",
+  );
 
   return useMemo(() => {
     const topics = parseFollowedTopics(saved);
@@ -14,9 +20,9 @@ export function useFollowedTopics(): FollowedTopics {
     return {
       topics,
       toggle: (topic) => {
-        saveFollowedTopics(
-          topics.has(topic) ? topics.difference(new Set([topic])) : topics.union(new Set([topic])),
-        );
+        const changed = topics.symmetricDifference(new Set([topic]));
+
+        saveValue(SavedIn.Browser, followedTopicsKey, [...changed].join(","));
       },
     };
   }, [saved]);

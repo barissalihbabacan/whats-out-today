@@ -1,9 +1,9 @@
 import { parseFeed } from "@/lib/parseFeed";
 import type { Feed } from "@/types/Feed";
-import type { Story } from "@/types/Story";
+import type { FullStory } from "@/types/FullStory";
 
 /** Feeds may share one address. One that is down must not stop the edition, so it is only logged. */
-export async function fetchStories(url: string, feeds: readonly Feed[]): Promise<readonly Story[]> {
+export async function fetchStories(url: string, feeds: readonly Feed[]): Promise<readonly FullStory[]> {
   try {
     const response = await fetch(url, {
       headers: { "User-Agent": "WhatsOutToday/0.1 (RSS reader)" },

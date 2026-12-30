@@ -1,12 +1,15 @@
 import { Topic } from "@/enums/Topic";
-import type { Story } from "@/types/Story";
+import type { FullStory } from "@/types/FullStory";
 
-export function createStory(story: Partial<Story>): Story {
+export function createStory(story: Partial<FullStory>): FullStory {
+  const name = story.title ?? "story";
+
   return {
-    id: story.title ?? "story",
-    title: "story",
-    url: "https://example.com/story",
+    slug: name,
+    title: name,
+    url: `https://example.com/${name}`,
     summary: "",
+    excerpt: "",
     source: "A",
     topic: Topic.World,
     publishedAt: "2026-12-30T04:00:00.000Z",

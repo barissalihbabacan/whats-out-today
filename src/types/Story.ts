@@ -1,7 +1,7 @@
 import type { Topic } from "@/enums/Topic";
 
 export type Story = {
-  readonly id: string;
+  readonly slug: string;
   readonly title: string;
   readonly url: string;
   readonly summary: string;

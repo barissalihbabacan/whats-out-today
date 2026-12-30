@@ -1,5 +1,6 @@
 export enum Topic {
   World = "world",
+  ArtificialIntelligence = "ai",
   Technology = "technology",
   Science = "science",
   Business = "business",

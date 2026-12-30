@@ -1,5 +1,5 @@
-import type { Edition } from "@/types/Edition";
+import type { Headlines } from "@/types/Headlines";
 
 export type FrontPageProps = {
-  readonly edition: Edition;
+  readonly headlines: Headlines;
 };

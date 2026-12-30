@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource/anton/400.css";
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 
@@ -13,13 +14,15 @@
   --color-yellow: #fefb53;
   --color-black: #000000;
 
+  /* Anton's small letters rise exactly to the height of its capitals. */
+  --font-poster: "Anton", "Arial Narrow", sans-serif;
   --font-display: "Archivo Variable", "Arial Narrow", sans-serif;
   --font-text: "Newsreader Variable", Georgia, serif;
 
-  --text-nameplate: max(3rem, 16vw);
-  --text-nameplate--line-height: 0.98;
-  --text-nameplate--letter-spacing: -0.025em;
-  --text-nameplate--font-weight: 850;
+  --text-nameplate: max(2.6rem, 13.7vw);
+  --text-nameplate--line-height: 1.12;
+  --text-nameplate--letter-spacing: -0.01em;
+  --text-nameplate--font-weight: 400;
   --text-lead: max(2.1rem, 4.4vw);
   --text-lead--line-height: 1;
   --text-lead--letter-spacing: -0.025em;
@@ -29,9 +32,12 @@
   --text-second--letter-spacing: -0.012em;
   --text-second--font-weight: 600;
   --text-band: clamp(1.9rem, 3vw, 2.75rem);
-  --text-band--line-height: 1;
-  --text-band--letter-spacing: -0.01em;
-  --text-band--font-weight: 800;
+  --text-band--line-height: 1.15;
+  --text-band--letter-spacing: 0;
+  --text-band--font-weight: 400;
+  --text-small-nameplate: clamp(1.7rem, 2.6vw, 2.6rem);
+  --text-small-nameplate--line-height: 1.15;
+  --text-small-nameplate--font-weight: 400;
   --text-topic: 1.3rem;
   --text-topic--line-height: 1;
   --text-topic--font-weight: 750;

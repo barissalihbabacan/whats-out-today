@@ -2,9 +2,9 @@ import { XMLParser } from "fast-xml-parser";
 import { readEntries } from "@/lib/readEntries";
 import { readStory } from "@/lib/readStory";
 import type { Feed } from "@/types/Feed";
-import type { Story } from "@/types/Story";
+import type { FullStory } from "@/types/FullStory";
 
-export function parseFeed(xml: string, feed: Feed): readonly Story[] {
+export function parseFeed(xml: string, feed: Feed): readonly FullStory[] {
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: "@",

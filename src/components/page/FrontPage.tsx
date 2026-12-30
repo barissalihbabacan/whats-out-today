@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { ControlBar } from "@/components/controls/ControlBar";
 import { TopicPicker } from "@/components/controls/TopicPicker";
 import { Masthead } from "@/components/masthead/Masthead";
@@ -16,25 +15,26 @@ import { TopicGroup } from "@/enums/TopicGroup";
 import { View } from "@/enums/View";
 import { useFollowedTopics } from "@/hooks/useFollowedTopics";
 import { useReaderClock } from "@/hooks/useReaderClock";
+import { useTabChoice } from "@/hooks/useTabChoice";
 import { isInPeriod } from "@/lib/isInPeriod";
 import { layOutPage } from "@/lib/layOutPage";
 import type { FrontPageProps } from "@/types/FrontPageProps";
 
-export function FrontPage({ edition }: FrontPageProps) {
-  const [period, setPeriod] = useState(Period.Today);
-  const [view, setView] = useState(View.Everything);
-  const clock = useReaderClock(edition.builtAt);
+export function FrontPage({ headlines }: FrontPageProps) {
+  const [period, setPeriod] = useTabChoice("period", Object.values(Period), Period.Today);
+  const [view, setView] = useTabChoice("view", Object.values(View), View.Everything);
+  const clock = useReaderClock(headlines.builtAt);
   const followed = useFollowedTopics();
   const shownTopics =
     view === View.Following ? topics.filter((topic) => followed.topics.has(topic.id)) : topics;
   const layout = layOutPage(
-    edition.stories.filter((story) => isInPeriod(story, period, clock)),
+    headlines.stories.filter((story) => isInPeriod(story, period, clock)),
     shownTopics,
   );
 
   return (
     <div className={`min-h-dvh ${Spacing.Page}`}>
-      <Masthead builtAt={edition.builtAt} clock={clock} />
+      <Masthead builtAt={headlines.builtAt} clock={clock} />
       <ControlBar period={period} view={view} onPeriodChange={setPeriod} onViewChange={setView} />
       <TopicPicker followed={followed} />
       <main>

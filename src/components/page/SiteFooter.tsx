@@ -9,7 +9,7 @@ export function SiteFooter() {
 
   return (
     <footer className={`${Typography.Label} ${Color.Faded} ${Rule.Heavy} ${Spacing.PageEnd}`}>
-      <p>Headlines come from the RSS feeds of {sources}. Every link opens the original page.</p>
+      <p>Headlines come from the RSS feeds of {sources}. Each story page links to the original.</p>
       <p>The topics you follow are saved only in this browser.</p>
     </footer>
   );

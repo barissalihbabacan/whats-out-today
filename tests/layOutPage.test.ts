@@ -17,7 +17,7 @@ test("puts one story of each leading topic on top and does not repeat it below",
   expect(layout.lead?.title).toBe("world 1");
   expect(layout.seconds.map((story) => story.title)).toEqual(["film 1"]);
   expect(layout.sections.map((section) => section.stories.map((story) => story.title))).toEqual([["world 2"]]);
-  expect(layout.quietTopics).toHaveLength(10);
+  expect(layout.quietTopics).toHaveLength(11);
 });
 
 test("takes turns between sources", () => {

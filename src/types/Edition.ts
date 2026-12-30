@@ -1,6 +1,6 @@
-import type { Story } from "@/types/Story";
+import type { FullStory } from "@/types/FullStory";
 
 export type Edition = {
   readonly builtAt: string;
-  readonly stories: readonly Story[];
+  readonly stories: readonly FullStory[];
 };

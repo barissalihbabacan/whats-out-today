@@ -1,9 +1,10 @@
 export enum Typography {
   Page = "font-text text-copy antialiased",
-  Nameplate = "font-display text-nameplate font-stretch-extra-condensed",
+  Nameplate = "font-poster text-nameplate",
+  SmallNameplate = "font-poster text-small-nameplate",
   Lead = "font-text text-lead text-balance",
   Second = "font-text text-second text-pretty",
-  Band = "font-display text-band font-stretch-extra-condensed",
+  Band = "font-poster text-band",
   Topic = "font-display text-topic font-stretch-condensed",
   Headline = "font-text text-headline text-pretty",
   Deck = "font-text text-deck text-pretty",

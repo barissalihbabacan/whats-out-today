@@ -7,10 +7,11 @@ import { testFeed } from "./fixtures/testFeed";
 test("reads RSS, decodes text and drops entries without a date or a safe link", () => {
   expect(parseFeed(rssSample, testFeed)).toEqual([
     {
-      id: "books:https://example.com/a?x=1&copy=2",
+      slug: expect.stringMatching(/^tom-jerrys-return-[0-9a-f]{8}$/) as string,
       title: "Tom & Jerry\u2019s return",
       url: "https://example.com/a?x=1&copy=2",
       summary: "First & foremost. Second.",
+      excerpt: "First & foremost. Second.",
       source: "Test Source",
       topic: "books",
       publishedAt: "2026-12-22T18:00:00.000Z",

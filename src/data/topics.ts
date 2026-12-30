@@ -4,6 +4,7 @@ import type { TopicInfo } from "@/types/TopicInfo";
 
 export const topics: readonly TopicInfo[] = [
   { id: Topic.World, name: "World", group: TopicGroup.News },
+  { id: Topic.ArtificialIntelligence, name: "AI", group: TopicGroup.News },
   { id: Topic.Technology, name: "Technology", group: TopicGroup.News },
   { id: Topic.Science, name: "Science", group: TopicGroup.News },
   { id: Topic.Business, name: "Business", group: TopicGroup.News },
