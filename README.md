@@ -1,4 +1,4 @@
-<img src="logo.svg" alt="Four printing dots: cyan, magenta, yellow and black" width="160">
+<img src="logo.svg" alt="Four printing dots: cyan, magenta, yellow and black" width="200">
 
 # What's Out Today
 
