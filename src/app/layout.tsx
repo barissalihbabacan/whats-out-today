@@ -8,7 +8,7 @@ export { rootMetadata as metadata } from "@/metadata/rootMetadata";
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${Color.Page} ${Typography.Page}`}>{children}</body>
     </html>
   );
