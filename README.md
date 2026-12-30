@@ -1,0 +1,178 @@
+<img src="logo.svg" alt="Four printing dots: cyan, magenta, yellow and black" width="160">
+
+# What's Out Today
+
+Everything that came out today and this week, in one place. The site collects RSS feeds and lays them out like a newspaper, so you can see what is new without visiting every source.
+
+> **Status:** early. The rules below are set; the app has not been built yet.
+
+## What it does
+
+- Shows what came out **today** and **this week**, collected from RSS feeds.
+- Lets you follow the topics you care about.
+- Looks like a newspaper. The logo is the four ink dots of colour printing: cyan, magenta, yellow and black.
+
+## Decisions
+
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Accounts | None in the first version. Followed topics are kept in the browser. | No sign-in, no database, and your choices stay on your device. |
+| Hosting | Cloudflare Pages, as a static site | Works while the repository is private, and server code can be added later. |
+| Updates | The site is rebuilt on a schedule, every two hours to start | About 360 builds a month, under the free limit of 500. |
+
+## Stack
+
+TypeScript is the main language; there are no `.js` or `.jsx` files under `src/`. We always use the latest stable versions.
+
+| Package | Version (30 December 2026) |
+| --- | --- |
+| React, React DOM | 19.3.1 |
+| Next.js (App Router) | 16.5.3 |
+| Tailwind CSS | 4.3.5 |
+| TypeScript | 6.0.3 |
+| ESLint | 10.17.0 |
+
+**Why not TypeScript 7:** 7.1.2 is out, but `typescript-eslint`, which enforces the `any` ban, only supports versions below 6.1. We upgrade once it does.
+
+**ESLint:** version 9 is no longer supported and warns on install, so we use 10. Three plugins that Next.js relies on have not declared ESLint 10 support yet. Until they do, `package.json` needs:
+
+```json
+"overrides": {
+  "eslint-plugin-import": { "eslint": "$eslint" },
+  "eslint-plugin-jsx-a11y": { "eslint": "$eslint" },
+  "eslint-plugin-react": { "eslint": "$eslint" }
+}
+```
+
+## Code rules
+
+### 1. No `any`
+
+- No explicit `any`, `as any` or `any[]`.
+- An `any` from outside must not spread either: take results such as `JSON.parse` as `unknown`, then validate and narrow them.
+- Do not bypass the rule with `eslint-disable`, `@ts-ignore`, `@ts-expect-error` or `@ts-nocheck`.
+
+### 2. Warnings are errors
+
+- TypeScript runs in `strict` mode.
+- ESLint runs with `--max-warnings 0`; a single warning fails the check.
+- `npm install` finishes without warnings too; no deprecated packages.
+- Nothing is merged with a warning or an error.
+
+### 3. One definition per file
+
+- Each file defines one component, enum, type, function or constant.
+- A component's props type lives in its own file.
+- The file is named after its definition: `Button.tsx`, `ButtonProps.ts`, `Color.ts`. Names set by Next.js (`layout.tsx`, `page.tsx`) are the exception.
+
+### 4. Layout files only use components
+
+- No component is defined in `layout.tsx` or `page.tsx`. The only definition is the default export that Next.js requires.
+- These files import components and place them.
+- `metadata` lives in its own file and is re-exported.
+
+### 5. Components live in their own `.tsx` files
+
+- Every component has its own file under `src/components/`.
+
+### 6. Design values come from enums
+
+- Colours, typography, spacing, roundness and gaps are imported from the enums in `src/enums/`.
+- Components never contain classes such as `bg-…`, `p-…`, `rounded-…` or `gap-…`, hex colours, pixel values or `style`.
+- An enum value is the full Tailwind class name. Tailwind scans the source text, so names built from parts, like `` `gap-${n}` ``, do not work.
+- The actual colours are defined in the `@theme` block of `globals.css`.
+
+## Folder structure
+
+```text
+src/
+  app/          layout.tsx, page.tsx, globals.css
+  components/   one component per .tsx file
+  enums/        Color, Typography, Spacing, Radius, Gap
+  metadata/     page titles and descriptions
+  types/        props types and other types
+```
+
+## Example
+
+`src/enums/Color.ts`
+
+```ts
+export enum Color {
+  Accent = "bg-accent",
+  OnAccent = "text-on-accent",
+}
+```
+
+`src/types/ButtonProps.ts`
+
+```ts
+export type ButtonProps = {
+  readonly label: string;
+};
+```
+
+`src/components/button/Button.tsx`
+
+```tsx
+import { Color } from "@/enums/Color";
+import { Radius } from "@/enums/Radius";
+import { Spacing } from "@/enums/Spacing";
+import { Typography } from "@/enums/Typography";
+import type { ButtonProps } from "@/types/ButtonProps";
+
+export function Button({ label }: ButtonProps) {
+  return (
+    <button
+      type="button"
+      className={`${Color.Accent} ${Color.OnAccent} ${Typography.Label} ${Radius.Medium} ${Spacing.Medium}`}
+    >
+      {label}
+    </button>
+  );
+}
+```
+
+`src/app/page.tsx`
+
+```tsx
+import { Button } from "@/components/button/Button";
+
+export default function Page() {
+  return <Button label="Today" />;
+}
+```
+
+`src/app/layout.tsx`
+
+```tsx
+import "./globals.css";
+
+import type { RootLayoutProps } from "@/types/RootLayoutProps";
+
+export { rootMetadata as metadata } from "@/metadata/rootMetadata";
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+## How the rules are checked
+
+`npm run check` will run all of these once the app is set up:
+
+| Rule | Check |
+| --- | --- |
+| No `any` | `typescript-eslint` `strictTypeChecked` (`no-explicit-any` and `no-unsafe-*`), `noInlineConfig` |
+| Warnings are errors | `eslint --max-warnings 0`, `tsc --noEmit` and `next build` |
+| One definition per file, no components in layouts | ESLint `no-restricted-syntax` |
+| Design values from enums | ESLint `no-restricted-syntax` (design classes in `className`, and `style`) |
+| File names and folders | Code review |
+
+## License
+
+To be chosen before the repository goes public.
