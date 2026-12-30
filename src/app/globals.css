@@ -5,10 +5,12 @@
 
 @theme {
   --color-*: initial;
-  --color-newsprint: #f5f2ea;
-  --color-ink: #141311;
-  --color-faded: #5d574c;
-  --color-line: #cdc6b6;
+  --color-newsprint: light-dark(#f5f2ea, #202124);
+  --color-ink: light-dark(#141311, #f1f3f4);
+  --color-faded: light-dark(#5d574c, #a8adb3);
+  --color-line: light-dark(#cdc6b6, #3f4247);
+  /* Text on the yellow marker, which is the same in both themes. */
+  --color-marked: #141311;
   --color-cyan: #5bc1eb;
   --color-magenta: #d92f9b;
   --color-yellow: #fefb53;
@@ -54,12 +56,42 @@
   --text-control: 0.95rem;
   --text-control--line-height: 1.2;
   --text-control--font-weight: 600;
+
+  --animate-slide-in: slide-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 320ms ease-out;
+
+  @keyframes slide-in {
+    from {
+      translate: 100% 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: light dark;
     scroll-behavior: smooth;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* The new theme spreads as a circle (see spreadTheme.ts), without the browser's own fade. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
   button {

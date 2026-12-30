@@ -18,7 +18,7 @@ export function TopicDrawer({ followed }: TopicDrawerProps) {
       popover="auto"
       role="dialog"
       aria-labelledby={`${topicDrawerId}-title`}
-      className={`fixed inset-y-0 right-0 left-auto h-dvh w-full overflow-y-auto overscroll-contain sm:w-96 ${Color.Page} ${Color.Backdrop} ${Rule.Edge} ${Motion.Drawer}`}
+      className={`fixed z-20 inset-y-0 right-0 left-auto h-dvh w-full overflow-y-auto overscroll-contain sm:w-96 ${Color.Page} ${Color.Backdrop} ${Rule.Edge} ${Motion.Drawer}`}
     >
       <div className={`flex flex-col ${Gap.Wide} ${Spacing.Drawer}`}>
         <div className={`flex items-center justify-between ${Gap.Medium}`}>

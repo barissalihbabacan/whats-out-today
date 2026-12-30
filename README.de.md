@@ -16,6 +16,7 @@ Alles, was heute und in dieser Woche erschienen ist, an einem Ort. Die Website s
 - Umfasst zwei Gruppen. **Neu erschienen (Just out):** Film, TV, Spiele, Musik, Bücher und Software. **Nachrichten (In the news):** Welt, KI, Technik, Wissenschaft, Wirtschaft, Sport und Kultur.
 - Öffnet jeden Beitrag auf einer eigenen Seite, mit den ersten Absätzen, die der Feed mitliefert, und einem Link zum vollständigen Beitrag bei der Quelle.
 - Lässt dich Themen folgen, die dich interessieren, über ein Menü, das sich an der Seite öffnet.
+- Hat ein helles und ein dunkles Design. Bis du eines wählst, folgt es deinem System; das neue Design breitet sich dann vom Knopf aus als Kreis aus (View Transitions API).
 - Sieht aus wie eine Zeitung. Das Logo besteht aus den vier Farbpunkten des Farbdrucks: Cyan, Magenta, Gelb und Schwarz.
 
 ## Entscheidungen
@@ -66,6 +67,8 @@ Alles ist TypeScript, auch die Konfigurationsdateien; das Repository enthält ke
 | ESLint | 10.17.0 |
 
 **Konfiguration:** `eslint.config.ts` wird mit `jiti` geladen. Tailwind CSS läuft über `@tailwindcss/turbopack`, eingestellt in `next.config.ts`; eine PostCSS-Konfiguration gibt es deshalb nicht.
+
+**Installationsskripte:** npm 12 blockiert sie und warnt. `esbuild` und `fsevents` funktionieren auch ohne ihre Skripte, deshalb schaltet `allowScripts` in `package.json` beide ab.
 
 **Warum nicht TypeScript 7:** 7.1.2 ist erschienen, aber `typescript-eslint`, das das `any`-Verbot durchsetzt, unterstützt nur Versionen unter 6.1. Sobald sich das ändert, steigen wir um.
 

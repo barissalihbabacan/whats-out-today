@@ -20,7 +20,7 @@ export function SiteFooter() {
           <p>The site reads the RSS feeds of its sources and sets them like a newspaper. A story stays for about a week.</p>
         </FooterNote>
         <FooterNote title="Your choices">
-          <p>There is no account and no tracking. The topics you follow are saved only in this browser.</p>
+          <p>There is no account and no tracking. The topics you follow and your theme are saved only in this browser.</p>
         </FooterNote>
         <FooterNote title="Rights and code">
           <p>Headlines and summaries belong to their publishers. Every story links to the original.</p>

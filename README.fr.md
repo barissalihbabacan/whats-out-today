@@ -16,6 +16,7 @@ Tout ce qui est sorti aujourd'hui et cette semaine, au même endroit. Le site ra
 - Couvre deux groupes. **Nouveautés (Just out) :** films, télévision, jeux, musique, livres et logiciels. **Actualités (In the news) :** monde, IA, technologie, sciences, économie, sport et culture.
 - Ouvre chaque article sur sa propre page, avec les premiers paragraphes fournis par le flux et un lien vers l'article complet chez la source.
 - Permet de suivre les sujets qui vous intéressent, depuis un panneau qui s'ouvre sur le côté de la page.
+- Propose un thème clair et un thème sombre. Il suit votre système jusqu'à ce que vous en choisissiez un ; le nouveau thème se déploie alors en cercle depuis le bouton (View Transitions API).
 - Ressemble à un journal. Le logo reprend les quatre points d'encre de l'impression en couleur : cyan, magenta, jaune et noir.
 
 ## Décisions
@@ -66,6 +67,8 @@ Tout est en TypeScript, y compris les fichiers de configuration ; le dépôt ne 
 | ESLint | 10.17.0 |
 
 **Configuration :** `eslint.config.ts` est chargé avec `jiti`. Tailwind CSS passe par `@tailwindcss/turbopack`, réglé dans `next.config.ts` ; il n'y a donc pas de configuration PostCSS.
+
+**Scripts d'installation :** npm 12 les bloque et affiche un avertissement. `esbuild` et `fsevents` fonctionnent sans les leurs ; `allowScripts`, dans `package.json`, désactive donc les deux.
 
 **Pourquoi pas TypeScript 7 :** la version 7.1.2 est sortie, mais `typescript-eslint`, qui fait respecter l'interdiction de `any`, ne prend en charge que les versions inférieures à 6.1. Nous passerons à la version 7 dès que ce sera possible.
 

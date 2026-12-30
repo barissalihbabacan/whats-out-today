@@ -14,6 +14,7 @@ Everything that came out today and this week, in one place. The site collects RS
 - Covers two groups. **Just out:** film, TV, games, music, books and software. **In the news:** world, AI, technology, science, business, sports and culture.
 - Opens every story on its own page, with the opening paragraphs its feed gives away and a link to the full story at the source.
 - Lets you follow the topics you care about, from a drawer at the side of the page.
+- Has a light and a dark theme. It follows your system until you choose one; the new theme then spreads from the button as a circle (View Transitions API).
 - Looks like a newspaper. The logo is the four ink dots of colour printing: cyan, magenta, yellow and black.
 
 ## Decisions
@@ -64,6 +65,8 @@ Everything is TypeScript, the configuration files included; the repository has n
 | ESLint | 10.17.0 |
 
 **Configuration:** `eslint.config.ts` is loaded with `jiti`. Tailwind CSS runs through `@tailwindcss/turbopack`, set in `next.config.ts`, so there is no PostCSS configuration.
+
+**Install scripts:** npm 12 blocks them and warns. `esbuild` and `fsevents` work without theirs, so `allowScripts` in `package.json` turns both off.
 
 **Why not TypeScript 7:** 7.1.2 is out, but `typescript-eslint`, which enforces the `any` ban, only supports versions below 6.1. We upgrade once it does.
 

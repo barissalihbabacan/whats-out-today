@@ -16,6 +16,7 @@ Bugün ve bu hafta çıkan her şey tek bir yerde. Site, RSS kaynaklarını topl
 - İki grubu kapsar. **Yeni çıkanlar (Just out):** film, dizi ve TV, oyun, müzik, kitap ve yazılım. **Haberler (In the news):** dünya, yapay zeka, teknoloji, bilim, ekonomi, spor ve kültür.
 - Her haberi kendi sayfasında açar: kaynağın RSS ile verdiği ilk paragraflar ve haberin tamamına giden bağlantı.
 - Sayfanın yanından açılan menüyle, ilgilendiğin konuları takip etmeni sağlar.
+- Açık ve koyu teması vardır. Sen seçene kadar sisteminin temasını izler; yeni tema, düğmeden bir daire şeklinde yayılır (View Transitions API).
 - Gazete gibi görünür. Logo, renkli baskının dört mürekkep noktasıdır: camgöbeği, macenta, sarı ve siyah.
 
 ## Kararlar
@@ -66,6 +67,8 @@ Yapılandırma dosyaları dahil her şey TypeScript'tir; repoda JavaScript dosya
 | ESLint | 10.17.0 |
 
 **Yapılandırma:** `eslint.config.ts`, `jiti` ile yüklenir. Tailwind CSS, `next.config.ts` içinde ayarlanan `@tailwindcss/turbopack` ile çalışır; bu yüzden PostCSS yapılandırması yoktur.
+
+**Kurulum betikleri:** npm 12 bunları engeller ve uyarı verir. `esbuild` ve `fsevents` kendi betikleri olmadan da çalıştığı için `package.json` içindeki `allowScripts` ikisini de kapatır.
 
 **Neden TypeScript 7 değil:** 7.1.2 çıktı, ama `any` yasağını denetleyen `typescript-eslint` yalnızca 6.1'in altındaki sürümleri destekliyor. Destek gelince geçeceğiz.
 

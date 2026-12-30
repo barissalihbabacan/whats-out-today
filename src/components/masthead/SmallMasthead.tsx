@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { ThemeButton } from "@/components/controls/ThemeButton";
 import { Gap } from "@/enums/Gap";
 import { Rule } from "@/enums/Rule";
 import { Spacing } from "@/enums/Spacing";
@@ -14,9 +15,12 @@ export function SmallMasthead() {
         <Logo />
         What&rsquo;s Out Today
       </Link>
-      <Link href="/" className={`${Typography.Control} ${Typography.Link}`}>
-        Back to the front page
-      </Link>
+      <div className={`flex items-center ${Gap.Medium}`}>
+        <Link href="/" className={`whitespace-nowrap ${Typography.Control} ${Typography.Link}`}>
+          Back to the front page
+        </Link>
+        <ThemeButton />
+      </div>
     </header>
   );
 }

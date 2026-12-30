@@ -6,7 +6,7 @@ export function Logo() {
       <circle cx="26" cy="26" r="24" className={Color.InkCyan} />
       <circle cx="90" cy="26" r="24" className={Color.InkMagenta} />
       <circle cx="154" cy="26" r="24" className={Color.InkYellow} />
-      <circle cx="218" cy="26" r="24" className={Color.InkBlack} />
+      <circle cx="218" cy="26" r="23" strokeWidth="2" className={Color.InkBlack} />
     </svg>
   );
 }

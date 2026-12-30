@@ -1,4 +1,5 @@
 import { Choice } from "@/components/controls/Choice";
+import { ThemeButton } from "@/components/controls/ThemeButton";
 import { TopicsButton } from "@/components/controls/TopicsButton";
 import { Color } from "@/enums/Color";
 import { Gap } from "@/enums/Gap";
@@ -35,7 +36,7 @@ export function ControlBar({
           }}
         />
       </div>
-      <div role="group" aria-label="Topics" className={`flex ${Gap.Tight}`}>
+      <div role="group" aria-label="Topics and theme" className={`flex ${Gap.Tight}`}>
         <Choice
           label="Everything"
           isActive={view === View.Everything}
@@ -51,6 +52,7 @@ export function ControlBar({
           }}
         />
         <TopicsButton label={followedCount > 0 ? `Topics (${String(followedCount)})` : "Topics"} />
+        <ThemeButton />
       </div>
     </div>
   );

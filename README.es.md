@@ -16,6 +16,7 @@ Todo lo que ha salido hoy y esta semana, en un solo lugar. El sitio reúne fuent
 - Abarca dos grupos. **Novedades (Just out):** cine, televisión, juegos, música, libros y software. **Noticias (In the news):** mundo, IA, tecnología, ciencia, economía, deportes y cultura.
 - Abre cada noticia en su propia página, con los primeros párrafos que ofrece la fuente y un enlace a la noticia completa en el sitio original.
 - Te permite seguir los temas que te interesan, desde un panel que se abre en el lateral de la página.
+- Tiene un tema claro y uno oscuro. Sigue el de tu sistema hasta que elijas uno; el tema nuevo se extiende entonces en círculo desde el botón (View Transitions API).
 - Parece un periódico. El logotipo son los cuatro puntos de tinta de la impresión en color: cian, magenta, amarillo y negro.
 
 ## Decisiones
@@ -66,6 +67,8 @@ Todo es TypeScript, incluidos los archivos de configuración; el repositorio no 
 | ESLint | 10.17.0 |
 
 **Configuración:** `eslint.config.ts` se carga con `jiti`. Tailwind CSS funciona con `@tailwindcss/turbopack`, configurado en `next.config.ts`, así que no hay configuración de PostCSS.
+
+**Scripts de instalación:** npm 12 los bloquea y muestra un aviso. `esbuild` y `fsevents` funcionan sin los suyos, así que `allowScripts`, en `package.json`, desactiva ambos.
 
 **Por qué no TypeScript 7:** ya salió la 7.1.2, pero `typescript-eslint`, que hace cumplir la prohibición de `any`, solo admite versiones inferiores a la 6.1. Actualizaremos en cuanto la admita.
 
