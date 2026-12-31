@@ -19,7 +19,8 @@ export async function downloadFeed(url: string, saved?: FeedCopy): Promise<FeedC
     return { ...saved, fetchedAt };
   }
 
-  if (!response.ok) {
+  // Other "ok" answers, like 202, carry a waiting page instead of the feed.
+  if (response.status !== 200) {
     throw new Error(`HTTP ${String(response.status)}`);
   }
 

@@ -8,8 +8,7 @@ import type { FullStory } from "@/types/FullStory";
 
 /**
  * Feeds may share one address. One that is down must not stop the edition: its last good copy
- * is used, or it is left out when there is none. Some servers answer a question about changes with
- * an empty page, so a feed without entries is asked once more for everything.
+ * is used, or it is left out when there is none.
  */
 export async function fetchStories(url: string, feeds: readonly Feed[]): Promise<readonly FullStory[]> {
   const saved = await readFeedCopy(url);
@@ -20,16 +19,13 @@ export async function fetchStories(url: string, feeds: readonly Feed[]): Promise
   }
 
   try {
-    let copy = await downloadFeed(url, saved);
-    let stories = readStories(copy.xml);
-
-    if (stories.length === 0 && saved !== undefined) {
-      copy = await downloadFeed(url);
-      stories = readStories(copy.xml);
-    }
+    const copy = await downloadFeed(url, saved);
+    const stories = readStories(copy.xml);
 
     if (stories.length === 0) {
-      throw new Error("no readable entries");
+      const start = copy.xml.slice(0, 120).replace(/\s+/g, " ");
+
+      throw new Error(`no readable entries in ${String(copy.xml.length)} characters, "${start}"`);
     }
 
     await saveFeedCopy(copy);

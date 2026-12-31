@@ -46,7 +46,6 @@ test("uses the last good copy when a feed is down or sends something else", asyn
     .fn<typeof fetch>()
     .mockResolvedValueOnce(new Response(rssSample))
     .mockResolvedValueOnce(new Response("down", { status: 503 }))
-    .mockResolvedValueOnce(new Response("<html>Please wait</html>"))
     .mockResolvedValueOnce(new Response("<html>Please wait</html>"));
 
   vi.stubGlobal("fetch", answer);
@@ -57,24 +56,14 @@ test("uses the last good copy when a feed is down or sends something else", asyn
 
   expect(await fetchStories(testFeed.url, [testFeed])).toEqual(first);
   expect(await fetchStories(testFeed.url, [testFeed])).toEqual(first);
-  expect(answer).toHaveBeenCalledTimes(4);
+  expect(answer).toHaveBeenCalledTimes(3);
 });
 
-test("asks for the whole feed when a question about changes gets an empty answer", async () => {
-  const answer = vi
-    .fn<typeof fetch>()
-    .mockResolvedValueOnce(new Response(rssSample, { headers: { etag: '"v1"' } }))
-    .mockResolvedValueOnce(new Response(""))
-    .mockResolvedValueOnce(new Response(rssSample.replace("Jerry", "Jenny")));
+test("names the status when a server answers with something other than a feed", async () => {
+  vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(new Response("", { status: 202 })));
 
-  vi.stubGlobal("fetch", answer);
-  await fetchStories(testFeed.url, [testFeed]);
-  vi.setSystemTime(Date.parse("2026-12-30T09:00:00Z"));
-
-  const [story] = await fetchStories(testFeed.url, [testFeed]);
-
-  expect(story?.title).toContain("Jenny");
-  expect(new Headers(answer.mock.calls[2]?.[1]?.headers).has("if-none-match")).toBe(false);
+  expect(await fetchStories(testFeed.url, [testFeed])).toEqual([]);
+  expect(console.error).toHaveBeenCalledWith(expect.stringContaining("HTTP 202"));
 });
 
 test("leaves out a feed that is down and has no copy yet", async () => {
