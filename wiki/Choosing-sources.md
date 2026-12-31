@@ -16,7 +16,7 @@ Look for an RSS link at the bottom of the site, or search the page's source for 
 
 1. Add it to `src/data/feeds.ts`, as [Add a source](https://github.com/barissalihbabacan/whats-out-today#add-a-source) explains.
 2. Run `npm run dev` and watch the terminal. A feed that can't be read is reported there.
-3. Open the topic, then a few stories. Are the titles clean? Is the summary worth reading? If not, set `hasSummary` to `false`.
+3. Open the topic, then a few stories. Are the titles clean? Is the summary worth reading, and do the terms allow showing it? If not, set `hasSummary` to `false`.
 4. Are there stories from other sections? `section` keeps only the addresses that contain a certain text.
 
 ## Which one comes first

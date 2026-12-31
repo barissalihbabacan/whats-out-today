@@ -12,7 +12,7 @@ Everything that came out today and this week, in one place. The site collects RS
 
 - Shows what came out **today** and **this week**, collected from RSS feeds.
 - Covers two groups. **Just out:** film, TV, games, music, books and software. **In the news:** world, AI, technology, science, business, sports and culture.
-- Opens every story on its own page, with the opening paragraphs its feed gives away and a link to the full story at the source.
+- Opens every story on its own page, with the opening paragraphs where its publisher allows them, and a link to the full story at the source.
 - Lets you follow the topics you care about, from a drawer at the side of the page.
 - Has a light and a dark theme. It follows your system until you choose one; the new theme then spreads from the button as a circle (View Transitions API).
 - Looks like a newspaper. The logo is the four ink dots of colour printing: cyan, magenta, yellow and black.
@@ -46,7 +46,7 @@ npm run dev
 
 ## Add a source
 
-Add the feed to [`src/data/feeds.ts`](src/data/feeds.ts) and give it a topic. `site` is the page the footer links to. Within a topic, the first source leads, and columns take one story from each source in turn. Set `hasSummary` to `false` when the feed's descriptions are not worth showing. For a feed that mixes sections, `section` keeps only the addresses that contain it. `leaveOut` drops a series whose titles start with it.
+Add the feed to [`src/data/feeds.ts`](src/data/feeds.ts) and give it a topic. `site` is the page the footer links to. Within a topic, the first source leads, and columns take one story from each source in turn. Set `hasSummary` to `false` when the feed's descriptions are not worth showing, or when the publisher's terms do not allow it; then only headlines and links appear. For a feed that mixes sections, `section` keeps only the addresses that contain it. `leaveOut` drops a series whose titles start with it.
 
 When two feeds list the same address, the story stays with the feed that comes first.
 

@@ -6,6 +6,7 @@ export type Feed = {
   readonly site: string;
   readonly url: string;
   readonly topic: Topic;
+  /** False shows only headlines: the texts are not worth showing, or their publisher does not allow it. */
   readonly hasSummary: boolean;
   /** Keeps only addresses that contain this, for feeds that mix several sections. */
   readonly section?: string;

@@ -1,5 +1,5 @@
 **Why can't I read the whole story here?**
-It belongs to its publisher. The paper shows what the feed gives away and links to the rest.
+It belongs to its publisher. The paper shows the opening lines where the publisher allows it, otherwise only the headline, and links to the rest.
 
 **Why is a story gone?**
 Stories stay for about a week, as in a paper that comes out every day.

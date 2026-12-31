@@ -14,7 +14,7 @@ Alles, was heute und in dieser Woche erschienen ist, an einem Ort. Die Website s
 
 - Zeigt, was **heute** und **in dieser Woche** erschienen ist, gesammelt aus RSS-Feeds.
 - Umfasst zwei Gruppen. **Neu erschienen (Just out):** Film, TV, Spiele, Musik, Bücher und Software. **Nachrichten (In the news):** Welt, KI, Technik, Wissenschaft, Wirtschaft, Sport und Kultur.
-- Öffnet jeden Beitrag auf einer eigenen Seite, mit den ersten Absätzen, die der Feed mitliefert, und einem Link zum vollständigen Beitrag bei der Quelle.
+- Öffnet jeden Beitrag auf einer eigenen Seite, mit den ersten Absätzen, wo der Verlag es erlaubt, und einem Link zum vollständigen Beitrag bei der Quelle.
 - Lässt dich Themen folgen, die dich interessieren, über ein Menü, das sich an der Seite öffnet.
 - Hat ein helles und ein dunkles Design. Bis du eines wählst, folgt es deinem System; das neue Design breitet sich dann vom Knopf aus als Kreis aus (View Transitions API).
 - Sieht aus wie eine Zeitung. Das Logo besteht aus den vier Farbpunkten des Farbdrucks: Cyan, Magenta, Gelb und Schwarz.
@@ -48,7 +48,7 @@ npm run dev
 
 ## Eine Quelle hinzufügen
 
-Trage den Feed in [`src/data/feeds.ts`](src/data/feeds.ts) ein und gib ihm ein Thema. `site` ist die Seite, auf die der Footer verlinkt. Innerhalb eines Themas steht die erste Quelle vorn, und die Spalten nehmen reihum je einen Beitrag aus jeder Quelle. Setze `hasSummary` auf `false`, wenn es sich nicht lohnt, die Beschreibungen des Feeds zu zeigen. Bei einem Feed, der mehrere Rubriken mischt, behält `section` nur die Adressen, die diesen Text enthalten. `leaveOut` lässt eine Reihe weg, deren Titel damit beginnen.
+Trage den Feed in [`src/data/feeds.ts`](src/data/feeds.ts) ein und gib ihm ein Thema. `site` ist die Seite, auf die der Footer verlinkt. Innerhalb eines Themas steht die erste Quelle vorn, und die Spalten nehmen reihum je einen Beitrag aus jeder Quelle. Setze `hasSummary` auf `false`, wenn es sich nicht lohnt, die Beschreibungen des Feeds zu zeigen, oder wenn die Bedingungen des Verlags es nicht erlauben; dann erscheinen nur Überschriften und Links. Bei einem Feed, der mehrere Rubriken mischt, behält `section` nur die Adressen, die diesen Text enthalten. `leaveOut` lässt eine Reihe weg, deren Titel damit beginnen.
 
 Führen zwei Feeds dieselbe Adresse, bleibt der Beitrag bei dem Feed, der zuerst kommt.
 

@@ -14,7 +14,7 @@ Bugün ve bu hafta çıkan her şey tek bir yerde. Site, RSS kaynaklarını topl
 
 - RSS kaynaklarından **bugün** ve **bu hafta** çıkanları toplayıp gösterir.
 - İki grubu kapsar. **Yeni çıkanlar (Just out):** film, dizi ve TV, oyun, müzik, kitap ve yazılım. **Haberler (In the news):** dünya, yapay zeka, teknoloji, bilim, ekonomi, spor ve kültür.
-- Her haberi kendi sayfasında açar: kaynağın RSS ile verdiği ilk paragraflar ve haberin tamamına giden bağlantı.
+- Her haberi kendi sayfasında açar: yayıncının izin verdiği yerde ilk paragraflar ve haberin tamamına giden bağlantı.
 - Sayfanın yanından açılan menüyle, ilgilendiğin konuları takip etmeni sağlar.
 - Açık ve koyu teması vardır. Sen seçene kadar sisteminin temasını izler; yeni tema, düğmeden bir daire şeklinde yayılır (View Transitions API).
 - Gazete gibi görünür. Logo, renkli baskının dört mürekkep noktasıdır: camgöbeği, macenta, sarı ve siyah.
@@ -48,7 +48,7 @@ npm run dev
 
 ## Kaynak ekleme
 
-Kaynağı [`src/data/feeds.ts`](src/data/feeds.ts) dosyasına ekle ve ona bir konu ver. `site`, footer'ın bağlantı verdiği sayfadır. Bir konuda ilk kaynak öne çıkar, sütunlar da sırayla her kaynaktan bir haber alır. Kaynağın açıklamaları göstermeye değmiyorsa `hasSummary` değerini `false` yap. Birkaç bölümü karıştıran kaynaklarda `section`, yalnızca o metni içeren adresleri tutar. `leaveOut`, başlığı onunla başlayan bir diziyi dışarıda bırakır.
+Kaynağı [`src/data/feeds.ts`](src/data/feeds.ts) dosyasına ekle ve ona bir konu ver. `site`, footer'ın bağlantı verdiği sayfadır. Bir konuda ilk kaynak öne çıkar, sütunlar da sırayla her kaynaktan bir haber alır. Kaynağın açıklamaları göstermeye değmiyorsa ya da yayıncının koşulları buna izin vermiyorsa `hasSummary` değerini `false` yap; o zaman yalnızca başlık ve bağlantı görünür. Birkaç bölümü karıştıran kaynaklarda `section`, yalnızca o metni içeren adresleri tutar. `leaveOut`, başlığı onunla başlayan bir diziyi dışarıda bırakır.
 
 İki kaynak aynı adresi verirse haber, listede önce gelen kaynakta kalır.
 

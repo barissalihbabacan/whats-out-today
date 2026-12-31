@@ -36,7 +36,7 @@ export function StoryPage({ builtAt, story, topic, related }: StoryPageProps) {
             </div>
           ) : (
             <p className={`${Typography.Deck} ${Color.Faded}`}>
-              {story.source} sends only the headline in its feed.
+              Only the headline is shown here. The story itself is at {story.source}.
             </p>
           )}
           <a href={story.url} className={`${Typography.Control} ${Color.Highlight} ${Spacing.Button}`}>

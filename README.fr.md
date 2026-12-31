@@ -14,7 +14,7 @@ Tout ce qui est sorti aujourd'hui et cette semaine, au même endroit. Le site ra
 
 - Affiche ce qui est sorti **aujourd'hui** et **cette semaine**, à partir de flux RSS.
 - Couvre deux groupes. **Nouveautés (Just out) :** films, télévision, jeux, musique, livres et logiciels. **Actualités (In the news) :** monde, IA, technologie, sciences, économie, sport et culture.
-- Ouvre chaque article sur sa propre page, avec les premiers paragraphes fournis par le flux et un lien vers l'article complet chez la source.
+- Ouvre chaque article sur sa propre page, avec les premiers paragraphes quand l'éditeur le permet, et un lien vers l'article complet chez la source.
 - Permet de suivre les sujets qui vous intéressent, depuis un panneau qui s'ouvre sur le côté de la page.
 - Propose un thème clair et un thème sombre. Il suit votre système jusqu'à ce que vous en choisissiez un ; le nouveau thème se déploie alors en cercle depuis le bouton (View Transitions API).
 - Ressemble à un journal. Le logo reprend les quatre points d'encre de l'impression en couleur : cyan, magenta, jaune et noir.
@@ -48,7 +48,7 @@ npm run dev
 
 ## Ajouter une source
 
-Ajoutez le flux à [`src/data/feeds.ts`](src/data/feeds.ts) et donnez-lui un sujet. `site` est la page vers laquelle pointe le pied de page. Dans un sujet, la première source passe en tête, et les colonnes prennent un article de chaque source à tour de rôle. Mettez `hasSummary` à `false` quand les descriptions du flux ne méritent pas d'être affichées. Pour un flux qui mélange plusieurs rubriques, `section` ne garde que les adresses qui contiennent ce texte. `leaveOut` écarte une série dont les titres commencent ainsi.
+Ajoutez le flux à [`src/data/feeds.ts`](src/data/feeds.ts) et donnez-lui un sujet. `site` est la page vers laquelle pointe le pied de page. Dans un sujet, la première source passe en tête, et les colonnes prennent un article de chaque source à tour de rôle. Mettez `hasSummary` à `false` quand les descriptions du flux ne méritent pas d'être affichées, ou quand les conditions de l'éditeur ne le permettent pas ; seuls les titres et les liens apparaissent alors. Pour un flux qui mélange plusieurs rubriques, `section` ne garde que les adresses qui contiennent ce texte. `leaveOut` écarte une série dont les titres commencent ainsi.
 
 Quand deux flux donnent la même adresse, l'article reste avec le flux placé en premier.
 

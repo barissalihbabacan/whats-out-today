@@ -14,7 +14,7 @@ Todo lo que ha salido hoy y esta semana, en un solo lugar. El sitio reúne fuent
 
 - Muestra lo que ha salido **hoy** y **esta semana**, reunido de fuentes RSS.
 - Abarca dos grupos. **Novedades (Just out):** cine, televisión, juegos, música, libros y software. **Noticias (In the news):** mundo, IA, tecnología, ciencia, economía, deportes y cultura.
-- Abre cada noticia en su propia página, con los primeros párrafos que ofrece la fuente y un enlace a la noticia completa en el sitio original.
+- Abre cada noticia en su propia página, con los primeros párrafos cuando el medio lo permite, y un enlace a la noticia completa en el sitio original.
 - Te permite seguir los temas que te interesan, desde un panel que se abre en el lateral de la página.
 - Tiene un tema claro y uno oscuro. Sigue el de tu sistema hasta que elijas uno; el tema nuevo se extiende entonces en círculo desde el botón (View Transitions API).
 - Parece un periódico. El logotipo son los cuatro puntos de tinta de la impresión en color: cian, magenta, amarillo y negro.
@@ -48,7 +48,7 @@ npm run dev
 
 ## Añadir una fuente
 
-Añade la fuente a [`src/data/feeds.ts`](src/data/feeds.ts) y asígnale un tema. `site` es la página a la que enlaza el pie de página. Dentro de un tema, la primera fuente va delante, y las columnas toman por turnos una noticia de cada fuente. Pon `hasSummary` en `false` cuando no merezca la pena mostrar las descripciones de la fuente. En una fuente que mezcla secciones, `section` conserva solo las direcciones que contienen ese texto. `leaveOut` descarta una serie cuyos títulos empiezan así.
+Añade la fuente a [`src/data/feeds.ts`](src/data/feeds.ts) y asígnale un tema. `site` es la página a la que enlaza el pie de página. Dentro de un tema, la primera fuente va delante, y las columnas toman por turnos una noticia de cada fuente. Pon `hasSummary` en `false` cuando no merezca la pena mostrar las descripciones de la fuente, o cuando las condiciones del medio no lo permitan; entonces solo aparecen titulares y enlaces. En una fuente que mezcla secciones, `section` conserva solo las direcciones que contienen ese texto. `leaveOut` descarta una serie cuyos títulos empiezan así.
 
 Cuando dos fuentes dan la misma dirección, la noticia se queda con la que aparece primero.
 
