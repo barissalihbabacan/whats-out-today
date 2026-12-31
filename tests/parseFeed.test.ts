@@ -1,7 +1,9 @@
 import { expect, test } from "vitest";
+import { License } from "@/enums/License";
 import { parseFeed } from "@/lib/parseFeed";
 import { atomSample } from "./fixtures/atomSample";
 import { fullTextSample } from "./fixtures/fullTextSample";
+import { licensedSample } from "./fixtures/licensedSample";
 import { rssSample } from "./fixtures/rssSample";
 import { testFeed } from "./fixtures/testFeed";
 
@@ -13,6 +15,7 @@ test("reads RSS, decodes text and drops entries without a date or a safe link", 
       url: "https://example.com/a?x=1&copy=2",
       summary: "First & foremost. Second.",
       excerpt: ["First & foremost.", "Second."],
+      authors: "",
       source: "Test Source",
       topic: "books",
       publishedAt: "2026-12-22T18:00:00.000Z",
@@ -68,4 +71,19 @@ test("turns markup and script addresses from a feed into harmless text", () => {
 test("drops the series that a feed leaves out", () => {
   expect(parseFeed(fullTextSample, { ...testFeed, leaveOut: "Full" })).toEqual([]);
   expect(parseFeed(fullTextSample, { ...testFeed, leaveOut: "Other" })).toHaveLength(1);
+});
+
+test("keeps the license and the authors, and drops captions and republishing notes", () => {
+  expect(parseFeed(licensedSample, { ...testFeed, license: License.Attribution30 })).toMatchObject([
+    { authors: "Ada Writer", license: "by-3.0", summary: "In short.", excerpt: ["The story starts here."] },
+  ]);
+});
+
+test("reads every author of an Atom entry", () => {
+  const named = atomSample.replace(
+    "<summary>",
+    "<author><name>Ada</name></author><author><name>Ben</name></author><summary>",
+  );
+
+  expect(parseFeed(named, testFeed)[0]?.authors).toBe("Ada, Ben");
 });

@@ -1,3 +1,4 @@
+import { License } from "@/enums/License";
 import { Topic } from "@/enums/Topic";
 import type { Feed } from "@/types/Feed";
 
@@ -88,6 +89,14 @@ export const feeds: readonly Feed[] = [
     hasSummary: false,
   },
   {
+    source: "Android Developers",
+    site: "https://developer.android.com/blog",
+    url: "https://developer.android.com/blog/atom.xml",
+    topic: Topic.Software,
+    hasSummary: true,
+    license: License.Attribution25,
+  },
+  {
     source: "Product Hunt",
     site: "https://www.producthunt.com/",
     url: "https://www.producthunt.com/feed",
@@ -108,6 +117,14 @@ export const feeds: readonly Feed[] = [
     topic: Topic.World,
     hasSummary: false,
     section: "/news/",
+  },
+  {
+    source: "Global Voices",
+    site: "https://globalvoices.org/",
+    url: "https://globalvoices.org/feed/",
+    topic: Topic.World,
+    hasSummary: true,
+    license: License.Attribution30,
   },
   {
     source: "TechCrunch",
@@ -174,6 +191,13 @@ export const feeds: readonly Feed[] = [
     hasSummary: false,
   },
   {
+    source: "National Science Foundation",
+    site: "https://www.nsf.gov/news",
+    url: "https://www.nsf.gov/rss/rss_www_news.xml",
+    topic: Topic.Science,
+    hasSummary: true,
+  },
+  {
     source: "NPR Business",
     site: "https://www.npr.org/sections/business/",
     url: "https://feeds.npr.org/1006/rss.xml",
@@ -209,6 +233,14 @@ export const feeds: readonly Feed[] = [
     url: "https://www.thisiscolossal.com/feed/",
     topic: Topic.Culture,
     hasSummary: false,
+  },
+  {
+    source: "The Public Domain Review",
+    site: "https://publicdomainreview.org/",
+    url: "https://publicdomainreview.org/rss.xml",
+    topic: Topic.Culture,
+    hasSummary: true,
+    license: License.ShareAlike40,
   },
   {
     source: "NPR Culture",

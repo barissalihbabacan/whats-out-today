@@ -3,6 +3,7 @@
 import { AdSlot } from "@/components/ads/AdSlot";
 import { SiteFooter } from "@/components/footer/SiteFooter";
 import { SmallMasthead } from "@/components/masthead/SmallMasthead";
+import { StoryCredit } from "@/components/story/StoryCredit";
 import { StoryItem } from "@/components/story/StoryItem";
 import { AdPlacement } from "@/enums/AdPlacement";
 import { Color } from "@/enums/Color";
@@ -38,6 +39,9 @@ export function StoryPage({ builtAt, story, topic, related }: StoryPageProps) {
             <p className={`${Typography.Deck} ${Color.Faded}`}>
               Only the headline is shown here. The story itself is at {story.source}.
             </p>
+          )}
+          {story.license !== undefined && story.excerpt.length > 0 && (
+            <StoryCredit authors={story.authors} source={story.source} license={story.license} />
           )}
           <a href={story.url} className={`${Typography.Control} ${Color.Highlight} ${Spacing.Button}`}>
             Read the full story at {story.source}

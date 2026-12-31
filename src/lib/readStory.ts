@@ -1,3 +1,4 @@
+import { readAuthors } from "@/lib/readAuthors";
 import { readDate } from "@/lib/readDate";
 import { readExcerpt } from "@/lib/readExcerpt";
 import { readLink } from "@/lib/readLink";
@@ -33,6 +34,8 @@ export function readStory(value: unknown, feed: Feed): FullStory | undefined {
     url,
     summary: shorten(description || excerpt.join(" "), summaryLength),
     excerpt,
+    authors: readAuthors(entry),
+    license: feed.license,
     source: feed.source,
     topic: feed.topic,
     publishedAt,

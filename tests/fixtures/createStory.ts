@@ -10,6 +10,7 @@ export function createStory(story: Partial<FullStory>): FullStory {
     url: `https://example.com/${name}`,
     summary: "",
     excerpt: [],
+    authors: "",
     source: "A",
     topic: Topic.World,
     publishedAt: "2026-12-30T04:00:00.000Z",

@@ -48,7 +48,7 @@ npm run dev
 
 ## Kaynak ekleme
 
-Kaynağı [`src/data/feeds.ts`](src/data/feeds.ts) dosyasına ekle ve ona bir konu ver. `site`, footer'ın bağlantı verdiği sayfadır. Bir konuda ilk kaynak öne çıkar, sütunlar da sırayla her kaynaktan bir haber alır. Kaynağın açıklamaları göstermeye değmiyorsa ya da yayıncının koşulları buna izin vermiyorsa `hasSummary` değerini `false` yap; o zaman yalnızca başlık ve bağlantı görünür. Birkaç bölümü karıştıran kaynaklarda `section`, yalnızca o metni içeren adresleri tutar. `leaveOut`, başlığı onunla başlayan bir diziyi dışarıda bırakır.
+Kaynağı [`src/data/feeds.ts`](src/data/feeds.ts) dosyasına ekle ve ona bir konu ver. `site`, footer'ın bağlantı verdiği sayfadır. Bir konuda ilk kaynak öne çıkar, sütunlar da sırayla her kaynaktan bir haber alır. Kaynağın açıklamaları göstermeye değmiyorsa ya da yayıncının koşulları buna izin vermiyorsa `hasSummary` değerini `false` yap; o zaman yalnızca başlık ve bağlantı görünür. Birkaç bölümü karıştıran kaynaklarda `section`, yalnızca o metni içeren adresleri tutar. `leaveOut`, başlığı onunla başlayan bir diziyi dışarıda bırakır. Creative Commons gibi açık lisanslı bir kaynakta `license` değerini ver; haber sayfası o zaman yazarı ve lisansı yazar.
 
 İki kaynak aynı adresi verirse haber, listede önce gelen kaynakta kalır.
 

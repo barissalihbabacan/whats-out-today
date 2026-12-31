@@ -6,7 +6,7 @@ A paper is as good as its sources. A few good ones for each topic are better tha
 - **Has its own stories.** A site that repeats others adds nothing.
 - **Publishes regularly**, but not hundreds of stories a day.
 - **Has a public feed** without a key or an account.
-- **Allows it.** Read the terms: some publishers permit only personal or non-commercial use, or no ads next to their text.
+- **Allows it.** Read the terms: some publishers permit only personal or non-commercial use, or no ads next to their text. Sources under an open license, like Creative Commons, are the safest choice.
 
 ## Find the feed
 
