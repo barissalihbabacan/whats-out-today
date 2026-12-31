@@ -174,6 +174,7 @@ Alles ist TypeScript, auch die Konfigurationsdateien; das Repository enthält ke
 ## Ordnerstruktur
 
 ```text
+.github/        Formulare für Issues und Pull Requests, automatische Prüfung und Veröffentlichung
 src/
   app/          layout.tsx, page.tsx, globals.css
   components/   eine Komponente pro .tsx-Datei
@@ -187,6 +188,7 @@ public/         Vorschaubild, Icons, Cache- und Sicherheits-Header
 scripts/        schreibt die Edition-Datei und die Inhaltsrichtlinien
 functions/      nimmt das Sponsorenformular auf Cloudflare Pages entgegen
 tests/          Unit-Tests und ihre Beispiel-Feeds
+wiki/           die Seiten des Wikis
 ```
 
 ## Beispiel
@@ -273,6 +275,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
 | Kein `max-width` | ESLint `no-restricted-syntax` |
 | Dateinamen und Ordner | Code-Review |
 
+## Mitmachen
+
+Quellen, Korrekturen und Ideen sind willkommen. [CONTRIBUTING.md](CONTRIBUTING.md) erklärt, wie es geht, und der [Verhaltenskodex](CODE_OF_CONDUCT.md) gilt überall im Projekt. Melde Sicherheitsprobleme vertraulich, wie in [SECURITY.md](SECURITY.md) beschrieben.
+
 ## Lizenz
 
-Wird festgelegt, bevor das Repository öffentlich wird.
+Der Code steht unter der [MIT-Lizenz](LICENSE). Überschriften, Zusammenfassungen und Bilder in den Feeds gehören den Verlagen; die Lizenz gilt nicht für sie.

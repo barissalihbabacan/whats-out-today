@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/barissalihbabacan/whats-out-today/discussions/categories/q-a
+    about: Ask how something works.
+  - name: Idea to talk about
+    url: https://github.com/barissalihbabacan/whats-out-today/discussions/categories/ideas
+    about: For ideas that are still open. A clear, small one can be an issue.
+  - name: Security problem
+    url: https://github.com/barissalihbabacan/whats-out-today/security/advisories/new
+    about: Report it privately, not in an issue.

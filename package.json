@@ -1,6 +1,12 @@
 {
   "name": "whats-out-today",
   "version": "0.1.0",
+  "description": "Everything that came out today and this week, on one page. Built from RSS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/barissalihbabacan/whats-out-today.git"
+  },
   "private": true,
   "type": "module",
   "engines": {

@@ -174,6 +174,7 @@ Todo es TypeScript, incluidos los archivos de configuración; el repositorio no 
 ## Estructura de carpetas
 
 ```text
+.github/        formularios de issues y pull requests, comprobaciones automáticas y publicación
 src/
   app/          layout.tsx, page.tsx, globals.css
   components/   un componente por archivo .tsx
@@ -187,6 +188,7 @@ public/         imagen para compartir, iconos, cabeceras de caché y de segurida
 scripts/        escribe el archivo de la edición y las políticas de contenido
 functions/      recibe el formulario de patrocinio en Cloudflare Pages
 tests/          pruebas unitarias y sus fuentes de ejemplo
+wiki/           las páginas del wiki
 ```
 
 ## Ejemplo
@@ -273,6 +275,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
 | Nada de `max-width` | ESLint `no-restricted-syntax` |
 | Nombres de archivos y carpetas | Revisión de código |
 
+## Contribuir
+
+Las fuentes, las correcciones y las ideas son bienvenidas. [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo hacerlo, y el [código de conducta](CODE_OF_CONDUCT.md) se aplica en todo el proyecto. Informa de los problemas de seguridad en privado, como indica [SECURITY.md](SECURITY.md).
+
 ## Licencia
 
-Se elegirá antes de que el repositorio sea público.
+El código está bajo la [licencia MIT](LICENSE). Los titulares, los resúmenes y las imágenes de las fuentes pertenecen a sus medios; la licencia no los cubre.

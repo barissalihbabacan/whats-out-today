@@ -1,0 +1,59 @@
+name: Source
+description: Suggest a feed, or report one that is broken or should go
+labels: [source]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - A new source
+        - A source that is broken or shows the wrong stories
+        - A source that should be removed
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name of the source
+    validations:
+      required: true
+  - type: input
+    id: feed
+    attributes:
+      label: Address of the feed
+      description: RSS or Atom. Leave it empty if you do not know it.
+      placeholder: https://example.com/feed.xml
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Film
+        - TV
+        - Games
+        - Music
+        - Books
+        - Software
+        - World
+        - AI
+        - Technology
+        - Science
+        - Business
+        - Sports
+        - Culture
+        - Another one
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: For a new source, what it adds. For a broken one, what is wrong.
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: Terms of the feed
+      description: The page where the publisher says how its feed may be used, if you found one.

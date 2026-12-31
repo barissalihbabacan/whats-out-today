@@ -174,6 +174,7 @@ Yapılandırma dosyaları dahil her şey TypeScript'tir; repoda JavaScript dosya
 ## Klasör yapısı
 
 ```text
+.github/        issue ve pull request formları, otomatik denetim ve yayınlama
 src/
   app/          layout.tsx, page.tsx, globals.css
   components/   her .tsx dosyasında bir bileşen
@@ -187,6 +188,7 @@ public/         paylaşım görseli, ikonlar, önbellek ve güvenlik başlıklar
 scripts/        edition dosyasını ve içerik politikalarını yazar
 functions/      Cloudflare Pages'te sponsor formunu alır
 tests/          birim testleri ve örnek kaynakları
+wiki/           wiki sayfaları
 ```
 
 ## Örnek
@@ -273,6 +275,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
 | `max-width` yok | ESLint `no-restricted-syntax` |
 | Dosya adları ve klasörler | Kod incelemesi |
 
+## Katkıda bulunma
+
+Kaynak önerileri, düzeltmeler ve fikirler memnuniyetle karşılanır. Nasıl yapılacağını [CONTRIBUTING.md](CONTRIBUTING.md) anlatır, [davranış kuralları](CODE_OF_CONDUCT.md) projenin her yerinde geçerlidir. Güvenlik sorunlarını [SECURITY.md](SECURITY.md) dosyasındaki gibi gizli olarak bildir.
+
 ## Lisans
 
-Repo herkese açılmadan önce seçilecek.
+Kod [MIT Lisansı](LICENSE) ile yayınlanır. Kaynaklardaki başlıklar, özetler ve görseller yayıncılarına aittir, lisans onları kapsamaz.

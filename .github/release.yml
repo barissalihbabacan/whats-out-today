@@ -1,0 +1,14 @@
+changelog:
+  exclude:
+    authors: ["dependabot[bot]"]
+  categories:
+    - title: Sources
+      labels: [source]
+    - title: New
+      labels: [enhancement, design]
+    - title: Fixed
+      labels: [bug, accessibility, security]
+    - title: Texts and translations
+      labels: [documentation, translation]
+    - title: Other changes
+      labels: ["*"]

@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # One pull request a week for all packages.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies]
+    commit-message:
+      prefix: chore
+    groups:
+      packages:
+        patterns: ["*"]
+    ignore:
+      # typescript-eslint does not support 6.1 and later yet (see the README).
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies]
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
