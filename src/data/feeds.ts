@@ -156,7 +156,7 @@ export const feeds: readonly Feed[] = [
     site: "https://www.sciencedaily.com/",
     url: "https://www.sciencedaily.com/rss/top/science.xml",
     topic: Topic.Science,
-    hasSummary: true,
+    hasSummary: false,
   },
   {
     source: "NASA",
@@ -193,7 +193,7 @@ export const feeds: readonly Feed[] = [
     site: "https://www.espn.com/",
     url: "https://www.espn.com/espn/rss/news",
     topic: Topic.Sports,
-    hasSummary: true,
+    hasSummary: false,
   },
   {
     source: "Al Jazeera",
