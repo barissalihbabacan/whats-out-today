@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { sponsorDescription } from "@/data/sponsorDescription";
+import { createShareMetadata } from "@/metadata/createShareMetadata";
 
 export const sponsorMetadata: Metadata = {
-  title: "Sponsor this paper | What's Out Today",
-  description: "Run a short text ad in What's Out Today. See where it can appear and send us a message.",
+  ...createShareMetadata(sponsorDescription),
+  title: sponsorDescription.title,
+  description: sponsorDescription.description,
+  alternates: { canonical: sponsorDescription.path },
 };

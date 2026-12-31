@@ -25,7 +25,7 @@ Todo lo que ha salido hoy y esta semana, en un solo lugar. El sitio reúne fuent
 | --- | --- | --- |
 | Cuentas | Ninguna en la primera versión. Los temas que sigues se guardan en el navegador. | Sin inicio de sesión, sin base de datos, y tus elecciones se quedan en tu dispositivo. |
 | Alojamiento | Cloudflare Pages, como sitio estático | Funciona con el repositorio privado, y más adelante se puede añadir código de servidor. |
-| Actualizaciones | El sitio se vuelve a compilar de forma programada, al principio cada dos horas | Unas 360 compilaciones al mes, por debajo del límite gratuito de 500. |
+| Actualizaciones | El sitio se vuelve a compilar de forma programada, al principio cada dos horas | Unas 360 compilaciones al mes en GitHub Actions, dentro de los minutos gratuitos. |
 
 ## Ejecutarlo
 
@@ -59,9 +59,47 @@ El sitio nunca copia un artículo entero: la página de una noticia muestra los 
 Hay tres espacios para anuncios: debajo de las noticias principales, entre los dos grupos de la portada y debajo de cada noticia. Un espacio vacío invita a los patrocinadores o queda oculto.
 
 - **Publicar un anuncio:** añádelo a [`src/data/ads.ts`](src/data/ads.ts). Se muestra como texto, marcado como publicidad, y su enlace recibe parámetros UTM para que el patrocinador vea las visitas. Los enlaces a las fuentes de noticias no los llevan.
-- **Formulario de patrocinio:** `/sponsor` envía a [`functions/api/sponsor.ts`](functions/api/sponsor.ts), una Cloudflare Pages Function. Guarda los mensajes durante un año en un espacio KV vinculado como `SPONSOR_REQUESTS`. `npm run dev` no ejecuta funciones, así que allí el formulario avisa de que no pudo enviar. Para probarlo, ejecuta `npm run build` y después `npx wrangler pages dev out --kv SPONSOR_REQUESTS`.
+- **Formulario de patrocinio:** `/sponsor` envía a [`functions/api/sponsor.ts`](functions/api/sponsor.ts), una Cloudflare Pages Function. Guarda los mensajes durante un año en un espacio KV vinculado como `SPONSOR_REQUESTS`. `npm run dev` no ejecuta funciones, así que allí el formulario avisa de que no pudo enviar. Para probarlo, ejecuta `npm run build` y después `npm run preview`.
 - **Redes de anuncios:** sus scripts suelen instalar cookies. Antes de añadir uno, pide el consentimiento de los lectores y cambia el pie de página, que dice que no hay rastreo.
 - **Fuentes:** algunos editores permiten sus fuentes solo para uso no comercial. Revisa las condiciones de cada una antes de que el sitio lleve anuncios.
+
+## Publicar
+
+[`publish.yml`](.github/workflows/publish.yml) compila el sitio en GitHub Actions y lo sube a Cloudflare Pages: cada dos horas y después de cada push a `main`. No hace nada hasta que se completen estos pasos, una sola vez:
+
+1. Crea el proyecto y el lugar para los mensajes de patrocinadores:
+
+```bash
+npx wrangler login
+npx wrangler pages project create whats-out-today --production-branch main
+npx wrangler kv namespace create SPONSOR_REQUESTS
+```
+
+2. En el panel de Cloudflare, abre el proyecto de Pages, después su configuración, y vincula el espacio KV como `SPONSOR_REQUESTS`.
+3. Crea un token de API con un solo permiso: Account, Cloudflare Pages, Edit.
+4. Da a GitHub el ID de la cuenta y el token (cada comando pide el valor) y publica:
+
+```bash
+gh variable set CLOUDFLARE_ACCOUNT_ID
+gh secret set CLOUDFLARE_API_TOKEN
+gh workflow run publish.yml
+```
+
+Si la dirección no es `whats-out-today.pages.dev`, o cuando el sitio tenga su propio dominio, indícala con `gh variable set SITE_URL`, sin barra al final. De ella salen los enlaces para compartir y para los buscadores.
+
+## Búsqueda y compartir
+
+- Cada página tiene su título, su descripción y sus datos para compartir (Open Graph y X). WhatsApp, X y otros muestran [`public/share.png`](public/share.png), 1200 × 630.
+- `robots.txt`, `sitemap.xml`, el manifiesto web y los iconos se crean al compilar.
+- Los buscadores muestran la portada y la página de patrocinio. Las páginas de noticias se pueden compartir, pero llevan `noindex`: su texto es de los medios y desaparecen al cabo de una semana.
+
+## Seguridad
+
+- **Textos de las fuentes:** se quita el HTML y React escribe el resto como texto simple. Solo se aceptan enlaces `http` y `https`.
+- **Política de contenido:** [`scripts/protectPages.ts`](scripts/protectPages.ts) da a cada página una Content-Security-Policy con los hashes de sus propios scripts. El navegador bloquea cualquier otro, así que el cross-site scripting (XSS) no tiene nada que ejecutar. Un script externo, por ejemplo el de una red publicitaria, debe añadirse en [`createContentPolicy.ts`](src/lib/createContentPolicy.ts).
+- **Cabeceras:** [`public/_headers`](public/_headers) obliga a usar HTTPS, prohíbe mostrar el sitio dentro de otros y desactiva la cámara, el micrófono y la ubicación.
+- **Formulario de patrocinio:** solo acepta mensajes enviados desde el propio sitio, hasta un tamaño fijo, y tiene un campo trampa para bots.
+- Para ver el sitio compilado con sus políticas y cabeceras, ejecuta `npm run build` y después `npm run preview`.
 
 ## Tecnologías
 
@@ -145,8 +183,8 @@ src/
   lib/          lectura de las fuentes y composición de la página
   metadata/     títulos y descripciones de las páginas
   types/        tipos de las props y otros tipos
-public/         reglas de caché para Cloudflare Pages
-scripts/        escribe el archivo de la edición
+public/         imagen para compartir, iconos, cabeceras de caché y de seguridad
+scripts/        escribe el archivo de la edición y las políticas de contenido
 functions/      recibe el formulario de patrocinio en Cloudflare Pages
 tests/          pruebas unitarias y sus fuentes de ejemplo
 ```

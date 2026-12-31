@@ -6,6 +6,7 @@ import { Typography } from "@/enums/Typography";
 import type { RootLayoutProps } from "@/types/RootLayoutProps";
 
 export { rootMetadata as metadata } from "@/metadata/rootMetadata";
+export { rootViewport as viewport } from "@/metadata/rootViewport";
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (

@@ -52,3 +52,15 @@ test("shows at most half of a short article", () => {
   expect(excerpt.join("").length).toBeGreaterThan(300);
   expect(excerpt.join("").length).toBeLessThan(420);
 });
+
+test("turns markup and script addresses from a feed into harmless text", () => {
+  const hostile = fullTextSample
+    .replace("Full text</title>", "&lt;img src=x onerror=alert(1)&gt;Title&lt;script&gt;alert(2)&lt;/script&gt;</title>")
+    .replace("The short version.", "<svg onload=alert(3)>Short</svg>");
+  const [story] = parseFeed(hostile, testFeed);
+
+  expect(story?.title).toBe("Title");
+  expect(story?.summary).toBe("Short");
+  expect(parseFeed(hostile.replace("https://example.com/full", "javascript:alert(4)"), testFeed)).toEqual([]);
+  expect(parseFeed(hostile.replace("https://example.com/full", "data:text/html,x"), testFeed)).toEqual([]);
+});

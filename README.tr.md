@@ -25,7 +25,7 @@ Bugün ve bu hafta çıkan her şey tek bir yerde. Site, RSS kaynaklarını topl
 | --- | --- | --- |
 | Hesap | İlk sürümde yok. Takip edilen konular tarayıcıda saklanır. | Giriş yok, veritabanı yok ve seçimlerin kendi cihazında kalır. |
 | Barındırma | Statik site olarak Cloudflare Pages | Repo gizliyken de çalışır, ileride sunucu kodu eklenebilir. |
-| Güncelleme | Site belirli aralıklarla yeniden derlenir, başlangıçta iki saatte bir | Ayda yaklaşık 360 derleme, 500'lük ücretsiz sınırın altında. |
+| Güncelleme | Site belirli aralıklarla yeniden derlenir, başlangıçta iki saatte bir | GitHub Actions'ta ayda yaklaşık 360 derleme, ücretsiz dakikaların içinde. |
 
 ## Çalıştırma
 
@@ -59,9 +59,47 @@ Site hiçbir zaman bir yazının tamamını kopyalamaz: haber sayfası, kaynağ�
 Reklam için üç yer vardır: ana haberlerin altı, ön sayfadaki iki grubun arası ve her haberin altı. Boş yer sponsor arar ya da gizli kalır.
 
 - **Reklam yayınlama:** Reklamı [`src/data/ads.ts`](src/data/ads.ts) dosyasına ekle. Metin olarak, reklam olduğu belirtilerek gösterilir; sponsor ziyaretleri görebilsin diye bağlantısına UTM parametreleri eklenir. Haber kaynaklarına giden bağlantılara eklenmez.
-- **Sponsor formu:** `/sponsor`, bir Cloudflare Pages Function olan [`functions/api/sponsor.ts`](functions/api/sponsor.ts) dosyasına gönderir. Mesajlar, `SPONSOR_REQUESTS` adıyla bağlanan bir KV alanında bir yıl saklanır. `npm run dev` içinde fonksiyon çalışmadığı için form orada gönderemediğini söyler. Denemek için `npm run build`, ardından `npx wrangler pages dev out --kv SPONSOR_REQUESTS` çalıştır.
+- **Sponsor formu:** `/sponsor`, bir Cloudflare Pages Function olan [`functions/api/sponsor.ts`](functions/api/sponsor.ts) dosyasına gönderir. Mesajlar, `SPONSOR_REQUESTS` adıyla bağlanan bir KV alanında bir yıl saklanır. `npm run dev` içinde fonksiyon çalışmadığı için form orada gönderemediğini söyler. Denemek için `npm run build`, ardından `npm run preview` çalıştır.
 - **Reklam ağları:** Betikleri genellikle çerez bırakır. Birini eklemeden önce okuyuculardan izin iste ve takip olmadığını söyleyen footer'ı değiştir.
 - **Kaynaklar:** Bazı yayıncılar kaynaklarının yalnızca ticari olmayan kullanımına izin verir. Site reklam taşımadan önce her kaynağın koşullarını kontrol et.
+
+## Yayınlama
+
+[`publish.yml`](.github/workflows/publish.yml) siteyi GitHub Actions'ta derler ve Cloudflare Pages'e yükler: iki saatte bir ve `main` dalına her gönderimden sonra. Aşağıdaki adımlar bir kez yapılana kadar hiçbir şey yapmaz:
+
+1. Projeyi ve sponsor mesajlarının saklanacağı yeri oluştur:
+
+```bash
+npx wrangler login
+npx wrangler pages project create whats-out-today --production-branch main
+npx wrangler kv namespace create SPONSOR_REQUESTS
+```
+
+2. Cloudflare panelinde Pages projesini, ardından ayarlarını aç ve KV alanını `SPONSOR_REQUESTS` adıyla bağla.
+3. Tek izinli bir API token oluştur: Account, Cloudflare Pages, Edit.
+4. Hesap kimliğini ve token'ı GitHub'a ver (her komut değeri sorar), sonra yayınla:
+
+```bash
+gh variable set CLOUDFLARE_ACCOUNT_ID
+gh secret set CLOUDFLARE_API_TOKEN
+gh workflow run publish.yml
+```
+
+Adres `whats-out-today.pages.dev` değilse ya da site kendi alan adını alırsa, adresi sonunda eğik çizgi olmadan `gh variable set SITE_URL` ile ver. Paylaşım ve arama motoru bağlantıları bu adresten üretilir.
+
+## Arama ve paylaşım
+
+- Her sayfanın kendi başlığı, açıklaması ve paylaşım bilgisi var (Open Graph ve X). WhatsApp, X ve diğerleri 1200 × 630 boyutundaki [`public/share.png`](public/share.png) görselini gösterir.
+- `robots.txt`, `sitemap.xml`, web manifesti ve ikonlar derleme sırasında üretilir.
+- Arama motorları ana sayfayı ve sponsor sayfasını listeler. Haber sayfaları paylaşılabilir ama `noindex` ile işaretlidir: metinleri yayıncılara aittir ve bir hafta sonra kaldırılır.
+
+## Güvenlik
+
+- **Kaynak metinleri:** HTML etiketleri temizlenir, kalanı React düz metin olarak yazar. Yalnızca `http` ve `https` bağlantıları kabul edilir.
+- **İçerik politikası:** [`scripts/protectPages.ts`](scripts/protectPages.ts), her sayfaya kendi betiklerinin özetlerini içeren bir Content-Security-Policy ekler. Tarayıcı diğer bütün betikleri engeller, böylece siteler arası betik çalıştırma (XSS) denemesi çalıştıracak bir şey bulamaz. Dışarıdan bir betik, örneğin bir reklam ağınınki, [`createContentPolicy.ts`](src/lib/createContentPolicy.ts) dosyasına eklenmelidir.
+- **Başlıklar:** [`public/_headers`](public/_headers) HTTPS'i zorunlu kılar, sitenin başka sitelerin içinde gösterilmesini yasaklar, kamera, mikrofon ve konumu kapatır.
+- **Sponsor formu:** yalnızca sitenin kendisinden gelen, belirli boyutu aşmayan mesajları kabul eder ve botlar için bir tuzak alanı vardır.
+- Derlenen siteyi politikaları ve başlıklarıyla görmek için `npm run build`, ardından `npm run preview` çalıştır.
 
 ## Teknolojiler
 
@@ -145,8 +183,8 @@ src/
   lib/          kaynakları okuma ve sayfayı dizme
   metadata/     sayfa başlıkları ve açıklamaları
   types/        props tipleri ve diğer tipler
-public/         Cloudflare Pages için önbellek kuralları
-scripts/        edition dosyasını yazar
+public/         paylaşım görseli, ikonlar, önbellek ve güvenlik başlıkları
+scripts/        edition dosyasını ve içerik politikalarını yazar
 functions/      Cloudflare Pages'te sponsor formunu alır
 tests/          birim testleri ve örnek kaynakları
 ```

@@ -8,6 +8,7 @@ import { Gap } from "@/enums/Gap";
 import { Rule } from "@/enums/Rule";
 import { Spacing } from "@/enums/Spacing";
 import { Typography } from "@/enums/Typography";
+import { isRepositoryPublic } from "@/lib/isRepositoryPublic";
 import { repositoryUrl } from "@/lib/repositoryUrl";
 
 export function SiteFooter() {
@@ -28,9 +29,11 @@ export function SiteFooter() {
         </FooterNote>
         <FooterNote title="Rights and code">
           <p>Headlines and summaries belong to their publishers. Every story links to the original.</p>
-          <a href={repositoryUrl} className={`${Typography.Control} underline`}>
-            Source code on GitHub
-          </a>
+          {isRepositoryPublic && (
+            <a href={repositoryUrl} className={`${Typography.Control} underline`}>
+              Source code on GitHub
+            </a>
+          )}
         </FooterNote>
       </div>
       <SourceDirectory />

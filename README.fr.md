@@ -25,7 +25,7 @@ Tout ce qui est sorti aujourd'hui et cette semaine, au même endroit. Le site ra
 | --- | --- | --- |
 | Comptes | Aucun dans la première version. Les sujets suivis restent dans le navigateur. | Pas de connexion, pas de base de données, et vos choix restent sur votre appareil. |
 | Hébergement | Cloudflare Pages, en site statique | Fonctionne avec un dépôt privé, et du code serveur pourra être ajouté plus tard. |
-| Mises à jour | Le site est reconstruit à intervalles réguliers, toutes les deux heures pour commencer | Environ 360 builds par mois, sous la limite gratuite de 500. |
+| Mises à jour | Le site est reconstruit à intervalles réguliers, toutes les deux heures pour commencer | Environ 360 builds par mois sur GitHub Actions, dans la limite des minutes gratuites. |
 
 ## Lancer le projet
 
@@ -59,9 +59,47 @@ Le site ne copie jamais un article entier : une page d'article montre les premie
 Il y a trois emplacements publicitaires : sous les articles principaux, entre les deux groupes de la page d'accueil et sous chaque article. Un emplacement vide invite les sponsors ou reste masqué.
 
 - **Publier une annonce :** ajoutez-la à [`src/data/ads.ts`](src/data/ads.ts). Elle s'affiche sous forme de texte, est signalée comme publicité, et son lien reçoit des paramètres UTM pour que le sponsor voie les visites. Les liens vers les sources d'actualité n'en reçoivent pas.
-- **Formulaire pour les sponsors :** `/sponsor` envoie à [`functions/api/sponsor.ts`](functions/api/sponsor.ts), une Cloudflare Pages Function. Elle conserve les messages pendant un an dans un espace KV lié sous le nom `SPONSOR_REQUESTS`. `npm run dev` n'exécute pas de fonctions ; le formulaire y signale donc qu'il n'a pas pu envoyer. Pour l'essayer, lancez `npm run build`, puis `npx wrangler pages dev out --kv SPONSOR_REQUESTS`.
+- **Formulaire pour les sponsors :** `/sponsor` envoie à [`functions/api/sponsor.ts`](functions/api/sponsor.ts), une Cloudflare Pages Function. Elle conserve les messages pendant un an dans un espace KV lié sous le nom `SPONSOR_REQUESTS`. `npm run dev` n'exécute pas de fonctions ; le formulaire y signale donc qu'il n'a pas pu envoyer. Pour l'essayer, lancez `npm run build`, puis `npm run preview`.
 - **Régies publicitaires :** leurs scripts déposent en général des cookies. Avant d'en ajouter un, demandez le consentement des lecteurs et modifiez le pied de page, qui dit qu'il n'y a pas de suivi.
 - **Sources :** certains éditeurs n'autorisent leurs flux que pour un usage non commercial. Vérifiez les conditions de chaque source avant d'afficher de la publicité.
+
+## Publier
+
+[`publish.yml`](.github/workflows/publish.yml) construit le site sur GitHub Actions et l'envoie sur Cloudflare Pages : toutes les deux heures, et après chaque push sur `main`. Il ne fait rien tant que ces étapes n'ont pas été faites, une seule fois :
+
+1. Créez le projet et l'espace pour les messages des sponsors :
+
+```bash
+npx wrangler login
+npx wrangler pages project create whats-out-today --production-branch main
+npx wrangler kv namespace create SPONSOR_REQUESTS
+```
+
+2. Dans le tableau de bord Cloudflare, ouvrez le projet Pages, puis ses paramètres, et liez l'espace KV sous le nom `SPONSOR_REQUESTS`.
+3. Créez un jeton d'API avec une seule permission : Account, Cloudflare Pages, Edit.
+4. Donnez à GitHub l'identifiant du compte et le jeton (chaque commande demande la valeur), puis publiez :
+
+```bash
+gh variable set CLOUDFLARE_ACCOUNT_ID
+gh secret set CLOUDFLARE_API_TOKEN
+gh workflow run publish.yml
+```
+
+Si l'adresse n'est pas `whats-out-today.pages.dev`, ou quand le site aura son propre domaine, indiquez-la avec `gh variable set SITE_URL`, sans barre oblique à la fin. Les liens de partage et pour les moteurs de recherche en dépendent.
+
+## Recherche et partage
+
+- Chaque page a son titre, sa description et ses données de partage (Open Graph et X). WhatsApp, X et les autres affichent [`public/share.png`](public/share.png), 1200 × 630.
+- `robots.txt`, `sitemap.xml`, le manifeste web et les icônes sont créés pendant le build.
+- Les moteurs de recherche affichent la une et la page des sponsors. Les pages d'article peuvent être partagées mais portent `noindex` : leur texte appartient aux éditeurs, et elles disparaissent au bout d'une semaine.
+
+## Sécurité
+
+- **Textes des flux :** le HTML est retiré et React écrit le reste comme du texte simple. Seuls les liens `http` et `https` sont acceptés.
+- **Politique de contenu :** [`scripts/protectPages.ts`](scripts/protectPages.ts) donne à chaque page une Content-Security-Policy avec les empreintes de ses propres scripts. Le navigateur bloque tous les autres, si bien que le cross-site scripting (XSS) n'a rien à exécuter. Un script extérieur, celui d'une régie publicitaire par exemple, doit être ajouté dans [`createContentPolicy.ts`](src/lib/createContentPolicy.ts).
+- **En-têtes :** [`public/_headers`](public/_headers) impose HTTPS, interdit l'affichage du site dans d'autres sites et désactive la caméra, le micro et la position.
+- **Formulaire des sponsors :** n'accepte que les messages envoyés depuis le site, jusqu'à une taille fixe, et contient un champ piège pour les robots.
+- Pour voir le site construit avec ses politiques et ses en-têtes, lancez `npm run build`, puis `npm run preview`.
 
 ## Technologies
 
@@ -145,8 +183,8 @@ src/
   lib/          lecture des flux et mise en page
   metadata/     titres et descriptions des pages
   types/        types des props et autres types
-public/         règles de cache pour Cloudflare Pages
-scripts/        écrit le fichier d'édition
+public/         image de partage, icônes, en-têtes de cache et de sécurité
+scripts/        écrit le fichier d'édition et les politiques de contenu
 functions/      reçoit le formulaire des sponsors sur Cloudflare Pages
 tests/          tests unitaires et leurs exemples de flux
 ```

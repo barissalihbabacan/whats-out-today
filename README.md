@@ -23,7 +23,7 @@ Everything that came out today and this week, in one place. The site collects RS
 | --- | --- | --- |
 | Accounts | None in the first version. Followed topics are kept in the browser. | No sign-in, no database, and your choices stay on your device. |
 | Hosting | Cloudflare Pages, as a static site | Works while the repository is private, and server code can be added later. |
-| Updates | The site is rebuilt on a schedule, every two hours to start | About 360 builds a month, under the free limit of 500. |
+| Updates | The site is rebuilt on a schedule, every two hours to start | About 360 builds a month on GitHub Actions, within the free minutes. |
 
 ## Run it
 
@@ -57,9 +57,47 @@ The site never copies a full article: a story page shows the opening paragraphs 
 There are three places for ads: under the top stories, between the two groups on the front page, and under every story. An empty place invites sponsors or stays hidden.
 
 - **Run an ad:** add it to [`src/data/ads.ts`](src/data/ads.ts). It is shown as text, marked as an advertisement, and its link gets UTM parameters so that the sponsor can see the visits. Links to news sources get none.
-- **Sponsor form:** `/sponsor` sends to [`functions/api/sponsor.ts`](functions/api/sponsor.ts), a Cloudflare Pages Function. It keeps messages for a year in a KV namespace bound as `SPONSOR_REQUESTS`. `npm run dev` has no functions, so there the form reports that it could not send. To try it, run `npm run build` and then `npx wrangler pages dev out --kv SPONSOR_REQUESTS`.
+- **Sponsor form:** `/sponsor` sends to [`functions/api/sponsor.ts`](functions/api/sponsor.ts), a Cloudflare Pages Function. It keeps messages for a year in a KV namespace bound as `SPONSOR_REQUESTS`. `npm run dev` has no functions, so there the form reports that it could not send. To try it, run `npm run build` and then `npm run preview`.
 - **Ad networks:** their scripts usually set cookies. Before adding one, ask readers for consent and change the footer, which says that there is no tracking.
 - **Sources:** some publishers allow their feeds for non-commercial use only. Check the terms of every source before the site carries ads.
+
+## Publish
+
+[`publish.yml`](.github/workflows/publish.yml) builds the site on GitHub Actions and uploads it to Cloudflare Pages: every two hours, and after every push to `main`. It does nothing until these steps are done, once:
+
+1. Create the project and the place for sponsor messages:
+
+```bash
+npx wrangler login
+npx wrangler pages project create whats-out-today --production-branch main
+npx wrangler kv namespace create SPONSOR_REQUESTS
+```
+
+2. In the Cloudflare dashboard, open the Pages project, then its settings, and bind the KV namespace as `SPONSOR_REQUESTS`.
+3. Create an API token with one permission: Account, Cloudflare Pages, Edit.
+4. Give GitHub the account ID and the token (each command asks for the value), then publish:
+
+```bash
+gh variable set CLOUDFLARE_ACCOUNT_ID
+gh secret set CLOUDFLARE_API_TOKEN
+gh workflow run publish.yml
+```
+
+If the address is not `whats-out-today.pages.dev`, or when the site gets its own domain, set it with `gh variable set SITE_URL`, without a slash at the end. Links for sharing and search engines are made from it.
+
+## Search and sharing
+
+- Every page has its own title, description and share data (Open Graph and X). WhatsApp, X and others show [`public/share.png`](public/share.png), 1200 × 630.
+- `robots.txt`, `sitemap.xml`, the web manifest and the icons are made during the build.
+- Search engines list the front page and the sponsor page. Story pages can be shared but are marked `noindex`: their text belongs to the publishers, and they are gone after a week.
+
+## Security
+
+- **Feed text:** markup is removed and React writes the rest as plain text. Only `http` and `https` links are accepted.
+- **Content policy:** [`scripts/protectPages.ts`](scripts/protectPages.ts) gives every page a Content-Security-Policy with the hashes of its own scripts. The browser blocks every other script, so cross-site scripting (XSS) finds nothing to run. A script from outside, an ad network's for example, has to be added to [`createContentPolicy.ts`](src/lib/createContentPolicy.ts).
+- **Headers:** [`public/_headers`](public/_headers) forces HTTPS, forbids showing the site inside other sites and turns off the camera, microphone and location.
+- **Sponsor form:** only accepts messages sent from the site itself, up to a fixed size, and has a trap field for bots.
+- To see the built site with its policies and headers, run `npm run build` and then `npm run preview`.
 
 ## Stack
 
@@ -143,8 +181,8 @@ src/
   lib/          reading feeds and laying out the page
   metadata/     page titles and descriptions
   types/        props types and other types
-public/         cache rules for Cloudflare Pages
-scripts/        writes the edition file
+public/         share image, icons, cache and security headers
+scripts/        writes the edition file and the content policies
 functions/      receives the sponsor form on Cloudflare Pages
 tests/          unit tests and their sample feeds
 ```

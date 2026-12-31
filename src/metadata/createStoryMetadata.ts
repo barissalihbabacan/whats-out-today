@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
 import { findStory } from "@/lib/findStory";
+import { toStoryPath } from "@/lib/toStoryPath";
+import { createShareMetadata } from "@/metadata/createShareMetadata";
 import type { StoryRouteProps } from "@/types/StoryRouteProps";
 
-/** Search engines are sent to the publisher's page, which owns the story. */
+/**
+ * Story pages can be shared but stay out of search engines: the text belongs to the publisher,
+ * and the page is gone after a week.
+ */
 export async function createStoryMetadata({ params }: StoryRouteProps): Promise<Metadata> {
-  const found = await findStory((await params).slug);
+  const { slug } = await params;
+  const found = await findStory(slug);
 
-  return found === undefined
-    ? {}
-    : {
-        title: `${found.story.title} | What's Out Today`,
-        description: found.story.summary,
-        alternates: { canonical: found.story.url },
-      };
+  if (found === undefined) {
+    return {};
+  }
+
+  const { title, source, summary } = found.story;
+  const description = summary === "" ? `From ${source}, in What's Out Today.` : summary;
+
+  return {
+    ...createShareMetadata({ title, description, path: toStoryPath(slug) }),
+    title,
+    description,
+    robots: { index: false, follow: true },
+  };
 }

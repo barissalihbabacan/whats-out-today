@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { siteName } from "@/lib/siteName";
+import { siteUrl } from "@/lib/siteUrl";
 
+/** What every page shares. Titles and share images belong to the pages themselves. */
 export const rootMetadata: Metadata = {
-  title: "What's Out Today",
-  description:
-    "Everything that came out today and this week, in one place: news, films, shows, games, music, books and software.",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s | ${siteName}` },
+  applicationName: siteName,
+  formatDetection: { telephone: false, address: false, email: false },
 };
