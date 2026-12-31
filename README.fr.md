@@ -6,7 +6,7 @@
 
 Tout ce qui est sorti aujourd'hui et cette semaine, au même endroit. Le site rassemble des flux RSS et les met en page comme un journal, pour voir les nouveautés sans visiter chaque source.
 
-> **État :** début du projet. La première version du site est prête, mais elle n'est pas encore en ligne.
+> **État :** en ligne sur [whats-out-today.pages.dev](https://whats-out-today.pages.dev). Une nouvelle édition paraît toutes les deux heures.
 
 > Ceci est une traduction. En cas de différence, le [README anglais](README.md) fait foi.
 
@@ -24,7 +24,7 @@ Tout ce qui est sorti aujourd'hui et cette semaine, au même endroit. Le site ra
 | Sujet | Décision | Pourquoi |
 | --- | --- | --- |
 | Comptes | Aucun dans la première version. Les sujets suivis restent dans le navigateur. | Pas de connexion, pas de base de données, et vos choix restent sur votre appareil. |
-| Hébergement | Cloudflare Pages, en site statique | Fonctionne avec un dépôt privé, et du code serveur pourra être ajouté plus tard. |
+| Hébergement | Cloudflare Pages, en site statique | Gratuit pour un site de cette taille, et du code serveur pourra être ajouté plus tard. |
 | Mises à jour | Le site est reconstruit à intervalles réguliers, toutes les deux heures pour commencer | Environ 360 builds par mois sur GitHub Actions, dans la limite des minutes gratuites. |
 
 ## Lancer le projet

@@ -6,7 +6,7 @@
 
 Everything that came out today and this week, in one place. The site collects RSS feeds and lays them out like a newspaper, so you can see what is new without visiting every source.
 
-> **Status:** early. The first version of the site is built; it is not published yet.
+> **Status:** published at [whats-out-today.pages.dev](https://whats-out-today.pages.dev). A new edition comes out every two hours.
 
 ## What it does
 
@@ -22,7 +22,7 @@ Everything that came out today and this week, in one place. The site collects RS
 | Topic | Decision | Why |
 | --- | --- | --- |
 | Accounts | None in the first version. Followed topics are kept in the browser. | No sign-in, no database, and your choices stay on your device. |
-| Hosting | Cloudflare Pages, as a static site | Works while the repository is private, and server code can be added later. |
+| Hosting | Cloudflare Pages, as a static site | Free for a site of this size, and server code can be added later. |
 | Updates | The site is rebuilt on a schedule, every two hours to start | About 360 builds a month on GitHub Actions, within the free minutes. |
 
 ## Run it

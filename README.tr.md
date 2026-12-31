@@ -6,7 +6,7 @@
 
 Bugün ve bu hafta çıkan her şey tek bir yerde. Site, RSS kaynaklarını toplar ve bir gazete gibi dizer; böylece her kaynağı tek tek gezmeden yeni ne olduğunu görürsün.
 
-> **Durum:** erken aşama. Sitenin ilk sürümü hazır, henüz yayında değil.
+> **Durum:** [whats-out-today.pages.dev](https://whats-out-today.pages.dev) adresinde yayında. İki saatte bir yeni sayı çıkar.
 
 > Bu bir çeviridir. İki metin ayrışırsa [İngilizce README](README.md) geçerlidir.
 
@@ -24,7 +24,7 @@ Bugün ve bu hafta çıkan her şey tek bir yerde. Site, RSS kaynaklarını topl
 | Konu | Karar | Neden |
 | --- | --- | --- |
 | Hesap | İlk sürümde yok. Takip edilen konular tarayıcıda saklanır. | Giriş yok, veritabanı yok ve seçimlerin kendi cihazında kalır. |
-| Barındırma | Statik site olarak Cloudflare Pages | Repo gizliyken de çalışır, ileride sunucu kodu eklenebilir. |
+| Barındırma | Statik site olarak Cloudflare Pages | Bu boyutta bir site için ücretsiz, ileride sunucu kodu eklenebilir. |
 | Güncelleme | Site belirli aralıklarla yeniden derlenir, başlangıçta iki saatte bir | GitHub Actions'ta ayda yaklaşık 360 derleme, ücretsiz dakikaların içinde. |
 
 ## Çalıştırma

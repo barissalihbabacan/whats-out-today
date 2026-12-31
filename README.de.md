@@ -6,7 +6,7 @@
 
 Alles, was heute und in dieser Woche erschienen ist, an einem Ort. Die Website sammelt RSS-Feeds und setzt sie wie eine Zeitung, damit du siehst, was neu ist, ohne jede Quelle einzeln zu besuchen.
 
-> **Status:** früh. Die erste Version der Website steht, ist aber noch nicht veröffentlicht.
+> **Status:** veröffentlicht unter [whats-out-today.pages.dev](https://whats-out-today.pages.dev). Alle zwei Stunden erscheint eine neue Ausgabe.
 
 > Dies ist eine Übersetzung. Bei Abweichungen gilt das [englische README](README.md).
 
@@ -24,7 +24,7 @@ Alles, was heute und in dieser Woche erschienen ist, an einem Ort. Die Website s
 | Thema | Entscheidung | Warum |
 | --- | --- | --- |
 | Konten | In der ersten Version keine. Die Themen, denen du folgst, bleiben im Browser. | Keine Anmeldung, keine Datenbank, und deine Auswahl bleibt auf deinem Gerät. |
-| Hosting | Cloudflare Pages, als statische Website | Funktioniert auch mit privatem Repository, und Servercode lässt sich später ergänzen. |
+| Hosting | Cloudflare Pages, als statische Website | Kostenlos für eine Website dieser Größe, und Servercode lässt sich später ergänzen. |
 | Aktualisierung | Die Website wird nach Zeitplan neu gebaut, zu Beginn alle zwei Stunden | Etwa 360 Builds im Monat auf GitHub Actions, innerhalb der kostenlosen Minuten. |
 
 ## Starten

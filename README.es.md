@@ -6,7 +6,7 @@
 
 Todo lo que ha salido hoy y esta semana, en un solo lugar. El sitio reúne fuentes RSS y las compone como un periódico, para que veas las novedades sin visitar cada fuente.
 
-> **Estado:** inicial. La primera versión del sitio está hecha, pero todavía no está publicada.
+> **Estado:** publicado en [whats-out-today.pages.dev](https://whats-out-today.pages.dev). Cada dos horas sale una edición nueva.
 
 > Esto es una traducción. Si hay diferencias, vale el [README en inglés](README.md).
 
@@ -24,7 +24,7 @@ Todo lo que ha salido hoy y esta semana, en un solo lugar. El sitio reúne fuent
 | Tema | Decisión | Por qué |
 | --- | --- | --- |
 | Cuentas | Ninguna en la primera versión. Los temas que sigues se guardan en el navegador. | Sin inicio de sesión, sin base de datos, y tus elecciones se quedan en tu dispositivo. |
-| Alojamiento | Cloudflare Pages, como sitio estático | Funciona con el repositorio privado, y más adelante se puede añadir código de servidor. |
+| Alojamiento | Cloudflare Pages, como sitio estático | Gratis para un sitio de este tamaño, y más adelante se puede añadir código de servidor. |
 | Actualizaciones | El sitio se vuelve a compilar de forma programada, al principio cada dos horas | Unas 360 compilaciones al mes en GitHub Actions, dentro de los minutos gratuitos. |
 
 ## Ejecutarlo
