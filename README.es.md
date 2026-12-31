@@ -48,7 +48,7 @@ npm run dev
 
 ## Añadir una fuente
 
-Añade la fuente a [`src/data/feeds.ts`](src/data/feeds.ts) y asígnale un tema. `site` es la página a la que enlaza el pie de página. Dentro de un tema, la primera fuente va delante, y las columnas toman por turnos una noticia de cada fuente. Pon `hasSummary` en `false` cuando no merezca la pena mostrar las descripciones de la fuente. En una fuente que mezcla secciones, `section` conserva solo las direcciones que contienen ese texto.
+Añade la fuente a [`src/data/feeds.ts`](src/data/feeds.ts) y asígnale un tema. `site` es la página a la que enlaza el pie de página. Dentro de un tema, la primera fuente va delante, y las columnas toman por turnos una noticia de cada fuente. Pon `hasSummary` en `false` cuando no merezca la pena mostrar las descripciones de la fuente. En una fuente que mezcla secciones, `section` conserva solo las direcciones que contienen ese texto. `leaveOut` descarta una serie cuyos títulos empiezan así.
 
 Cuando dos fuentes dan la misma dirección, la noticia se queda con la que aparece primero.
 

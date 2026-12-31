@@ -46,7 +46,7 @@ npm run dev
 
 ## Add a source
 
-Add the feed to [`src/data/feeds.ts`](src/data/feeds.ts) and give it a topic. `site` is the page the footer links to. Within a topic, the first source leads, and columns take one story from each source in turn. Set `hasSummary` to `false` when the feed's descriptions are not worth showing. For a feed that mixes sections, `section` keeps only the addresses that contain it.
+Add the feed to [`src/data/feeds.ts`](src/data/feeds.ts) and give it a topic. `site` is the page the footer links to. Within a topic, the first source leads, and columns take one story from each source in turn. Set `hasSummary` to `false` when the feed's descriptions are not worth showing. For a feed that mixes sections, `section` keeps only the addresses that contain it. `leaveOut` drops a series whose titles start with it.
 
 When two feeds list the same address, the story stays with the feed that comes first.
 

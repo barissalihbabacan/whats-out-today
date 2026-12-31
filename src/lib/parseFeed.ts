@@ -16,5 +16,6 @@ export function parseFeed(xml: string, feed: Feed): readonly FullStory[] {
   return readEntries(document)
     .map((entry) => readStory(entry, feed))
     .filter((story) => story !== undefined)
-    .filter((story) => story.url.includes(feed.section ?? ""));
+    .filter((story) => story.url.includes(feed.section ?? ""))
+    .filter((story) => feed.leaveOut === undefined || !story.title.startsWith(feed.leaveOut));
 }

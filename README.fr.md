@@ -48,7 +48,7 @@ npm run dev
 
 ## Ajouter une source
 
-Ajoutez le flux à [`src/data/feeds.ts`](src/data/feeds.ts) et donnez-lui un sujet. `site` est la page vers laquelle pointe le pied de page. Dans un sujet, la première source passe en tête, et les colonnes prennent un article de chaque source à tour de rôle. Mettez `hasSummary` à `false` quand les descriptions du flux ne méritent pas d'être affichées. Pour un flux qui mélange plusieurs rubriques, `section` ne garde que les adresses qui contiennent ce texte.
+Ajoutez le flux à [`src/data/feeds.ts`](src/data/feeds.ts) et donnez-lui un sujet. `site` est la page vers laquelle pointe le pied de page. Dans un sujet, la première source passe en tête, et les colonnes prennent un article de chaque source à tour de rôle. Mettez `hasSummary` à `false` quand les descriptions du flux ne méritent pas d'être affichées. Pour un flux qui mélange plusieurs rubriques, `section` ne garde que les adresses qui contiennent ce texte. `leaveOut` écarte une série dont les titres commencent ainsi.
 
 Quand deux flux donnent la même adresse, l'article reste avec le flux placé en premier.
 

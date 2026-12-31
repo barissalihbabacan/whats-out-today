@@ -48,7 +48,7 @@ npm run dev
 
 ## Eine Quelle hinzufügen
 
-Trage den Feed in [`src/data/feeds.ts`](src/data/feeds.ts) ein und gib ihm ein Thema. `site` ist die Seite, auf die der Footer verlinkt. Innerhalb eines Themas steht die erste Quelle vorn, und die Spalten nehmen reihum je einen Beitrag aus jeder Quelle. Setze `hasSummary` auf `false`, wenn es sich nicht lohnt, die Beschreibungen des Feeds zu zeigen. Bei einem Feed, der mehrere Rubriken mischt, behält `section` nur die Adressen, die diesen Text enthalten.
+Trage den Feed in [`src/data/feeds.ts`](src/data/feeds.ts) ein und gib ihm ein Thema. `site` ist die Seite, auf die der Footer verlinkt. Innerhalb eines Themas steht die erste Quelle vorn, und die Spalten nehmen reihum je einen Beitrag aus jeder Quelle. Setze `hasSummary` auf `false`, wenn es sich nicht lohnt, die Beschreibungen des Feeds zu zeigen. Bei einem Feed, der mehrere Rubriken mischt, behält `section` nur die Adressen, die diesen Text enthalten. `leaveOut` lässt eine Reihe weg, deren Titel damit beginnen.
 
 Führen zwei Feeds dieselbe Adresse, bleibt der Beitrag bei dem Feed, der zuerst kommt.
 

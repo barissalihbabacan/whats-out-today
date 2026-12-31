@@ -64,3 +64,8 @@ test("turns markup and script addresses from a feed into harmless text", () => {
   expect(parseFeed(hostile.replace("https://example.com/full", "javascript:alert(4)"), testFeed)).toEqual([]);
   expect(parseFeed(hostile.replace("https://example.com/full", "data:text/html,x"), testFeed)).toEqual([]);
 });
+
+test("drops the series that a feed leaves out", () => {
+  expect(parseFeed(fullTextSample, { ...testFeed, leaveOut: "Full" })).toEqual([]);
+  expect(parseFeed(fullTextSample, { ...testFeed, leaveOut: "Other" })).toHaveLength(1);
+});

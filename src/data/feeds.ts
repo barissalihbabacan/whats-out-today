@@ -164,6 +164,7 @@ export const feeds: readonly Feed[] = [
     url: "https://www.nasa.gov/news-release/feed/",
     topic: Topic.Science,
     hasSummary: true,
+    leaveOut: "APOD:",
   },
   {
     source: "Quanta Magazine",
