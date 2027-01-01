@@ -25,7 +25,7 @@ Alles, was heute und in dieser Woche erschienen ist, an einem Ort. Die Website s
 | --- | --- | --- |
 | Konten | In der ersten Version keine. Die Themen, denen du folgst, bleiben im Browser. | Keine Anmeldung, keine Datenbank, und deine Auswahl bleibt auf deinem Gerät. |
 | Hosting | Cloudflare Pages, als statische Website | Kostenlos für eine Website dieser Größe, und Servercode lässt sich später ergänzen. |
-| Aktualisierung | Die Website wird nach Zeitplan neu gebaut, zu Beginn alle zwei Stunden | Etwa 360 Builds im Monat auf GitHub Actions, innerhalb der kostenlosen Minuten. |
+| Aktualisierung | Die Website wird nach Zeitplan neu gebaut, zu Beginn alle zwei Stunden | Ein kleiner Cloudflare Worker startet jeden Build, weil GitHubs eigener Zeitplan Läufe auslässt. Etwa 360 Builds im Monat auf GitHub Actions, innerhalb der kostenlosen Minuten. |
 
 ## Starten
 
@@ -84,6 +84,15 @@ gh variable set CLOUDFLARE_ACCOUNT_ID
 gh secret set CLOUDFLARE_API_TOKEN
 gh workflow run publish.yml
 ```
+
+5. Starte die Uhr. Erstelle ein fein abgestuftes GitHub-Token (fine-grained) nur für dieses Repository, mit einer einzigen Berechtigung: Actions, Read and write. Lade dann den Worker aus [`scheduler/`](scheduler/wrangler.jsonc) in dein Konto und gib ihm das Token (der zweite Befehl fragt danach). Er startet `publish.yml` alle zwei Stunden:
+
+```bash
+npx wrangler deploy -c scheduler/wrangler.jsonc
+npx wrangler secret put GITHUB_TOKEN -c scheduler/wrangler.jsonc
+```
+
+Seine Läufe und Fehler stehen im Cloudflare-Dashboard auf der Seite des Workers. Wenn das Token abläuft, führe den zweiten Befehl mit einem neuen erneut aus. Ändere in deiner eigenen Kopie zuerst `src/lib/repositoryUrl.ts`.
 
 Lautet die Adresse nicht `whats-out-today.pages.dev` oder bekommt die Website eine eigene Domain, setze sie mit `gh variable set SITE_URL`, ohne Schrägstrich am Ende. Die Links zum Teilen und für Suchmaschinen entstehen daraus.
 
@@ -187,6 +196,7 @@ src/
 public/         Vorschaubild, Icons, Cache- und Sicherheits-Header
 scripts/        schreibt die Edition-Datei und die Inhaltsrichtlinien
 functions/      nimmt das Sponsorenformular auf Cloudflare Pages entgegen
+scheduler/      der Cloudflare Worker, der alle zwei Stunden die Veröffentlichung startet
 tests/          Unit-Tests und ihre Beispiel-Feeds
 wiki/           die Seiten des Wikis
 ```

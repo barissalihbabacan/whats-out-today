@@ -1,0 +1,12 @@
+{
+  "$schema": "https://www.unpkg.com/wrangler@4.177.0/config-schema.json",
+  "name": "whats-out-today-scheduler",
+  "main": "startEdition.ts",
+  "compatibility_date": "2026-12-31",
+  // It only follows the clock, so it has no address of its own.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Every two hours, in UTC.
+  "triggers": { "crons": ["17 */2 * * *"] }
+}

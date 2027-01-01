@@ -25,7 +25,7 @@ Bugün ve bu hafta çıkan her şey tek bir yerde. Site, RSS kaynaklarını topl
 | --- | --- | --- |
 | Hesap | İlk sürümde yok. Takip edilen konular tarayıcıda saklanır. | Giriş yok, veritabanı yok ve seçimlerin kendi cihazında kalır. |
 | Barındırma | Statik site olarak Cloudflare Pages | Bu boyutta bir site için ücretsiz, ileride sunucu kodu eklenebilir. |
-| Güncelleme | Site belirli aralıklarla yeniden derlenir, başlangıçta iki saatte bir | GitHub Actions'ta ayda yaklaşık 360 derleme, ücretsiz dakikaların içinde. |
+| Güncelleme | Site belirli aralıklarla yeniden derlenir, başlangıçta iki saatte bir | Her derlemeyi küçük bir Cloudflare Worker başlatır, çünkü GitHub'ın kendi zamanlaması bazı çalışmaları atlar. GitHub Actions'ta ayda yaklaşık 360 derleme, ücretsiz dakikaların içinde. |
 
 ## Çalıştırma
 
@@ -84,6 +84,15 @@ gh variable set CLOUDFLARE_ACCOUNT_ID
 gh secret set CLOUDFLARE_API_TOKEN
 gh workflow run publish.yml
 ```
+
+5. Zamanlayıcıyı başlat. Yalnızca bu repo için, tek izinli bir GitHub token'ı (fine-grained) oluştur: Actions, Read and write. Sonra [`scheduler/`](scheduler/wrangler.jsonc) klasöründeki Worker'ı hesabına yükle ve token'ı ona ver (ikinci komut sorar). `publish.yml` dosyasını iki saatte bir o başlatır:
+
+```bash
+npx wrangler deploy -c scheduler/wrangler.jsonc
+npx wrangler secret put GITHUB_TOKEN -c scheduler/wrangler.jsonc
+```
+
+Çalışmaları ve hataları Cloudflare panelinde, Worker'ın kendi sayfasında görünür. Token'ın süresi dolunca ikinci komutu yeni token ile tekrar çalıştır. Kendi kopyanda önce `src/lib/repositoryUrl.ts` dosyasını değiştir.
 
 Adres `whats-out-today.pages.dev` değilse ya da site kendi alan adını alırsa, adresi sonunda eğik çizgi olmadan `gh variable set SITE_URL` ile ver. Paylaşım ve arama motoru bağlantıları bu adresten üretilir.
 
@@ -187,6 +196,7 @@ src/
 public/         paylaşım görseli, ikonlar, önbellek ve güvenlik başlıkları
 scripts/        edition dosyasını ve içerik politikalarını yazar
 functions/      Cloudflare Pages'te sponsor formunu alır
+scheduler/      yayını iki saatte bir başlatan Cloudflare Worker
 tests/          birim testleri ve örnek kaynakları
 wiki/           wiki sayfaları
 ```

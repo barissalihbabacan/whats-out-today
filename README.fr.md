@@ -25,7 +25,7 @@ Tout ce qui est sorti aujourd'hui et cette semaine, au même endroit. Le site ra
 | --- | --- | --- |
 | Comptes | Aucun dans la première version. Les sujets suivis restent dans le navigateur. | Pas de connexion, pas de base de données, et vos choix restent sur votre appareil. |
 | Hébergement | Cloudflare Pages, en site statique | Gratuit pour un site de cette taille, et du code serveur pourra être ajouté plus tard. |
-| Mises à jour | Le site est reconstruit à intervalles réguliers, toutes les deux heures pour commencer | Environ 360 builds par mois sur GitHub Actions, dans la limite des minutes gratuites. |
+| Mises à jour | Le site est reconstruit à intervalles réguliers, toutes les deux heures pour commencer | Un petit Worker Cloudflare lance chaque build, car la planification de GitHub en saute. Environ 360 builds par mois sur GitHub Actions, dans la limite des minutes gratuites. |
 
 ## Lancer le projet
 
@@ -84,6 +84,15 @@ gh variable set CLOUDFLARE_ACCOUNT_ID
 gh secret set CLOUDFLARE_API_TOKEN
 gh workflow run publish.yml
 ```
+
+5. Lancez l'horloge. Créez un jeton GitHub à granularité fine (fine-grained) pour ce dépôt uniquement, avec une seule permission : Actions, Read and write. Mettez ensuite le Worker de [`scheduler/`](scheduler/wrangler.jsonc) sur votre compte et donnez-lui le jeton (la deuxième commande le demande). Il lance `publish.yml` toutes les deux heures :
+
+```bash
+npx wrangler deploy -c scheduler/wrangler.jsonc
+npx wrangler secret put GITHUB_TOKEN -c scheduler/wrangler.jsonc
+```
+
+Ses exécutions et ses erreurs se trouvent dans le tableau de bord Cloudflare, sur la page du Worker. Quand le jeton expire, relancez la deuxième commande avec un nouveau. Dans votre propre copie, modifiez d'abord `src/lib/repositoryUrl.ts`.
 
 Si l'adresse n'est pas `whats-out-today.pages.dev`, ou quand le site aura son propre domaine, indiquez-la avec `gh variable set SITE_URL`, sans barre oblique à la fin. Les liens de partage et pour les moteurs de recherche en dépendent.
 
@@ -187,6 +196,7 @@ src/
 public/         image de partage, icônes, en-têtes de cache et de sécurité
 scripts/        écrit le fichier d'édition et les politiques de contenu
 functions/      reçoit le formulaire des sponsors sur Cloudflare Pages
+scheduler/      le Worker Cloudflare qui lance la publication toutes les deux heures
 tests/          tests unitaires et leurs exemples de flux
 wiki/           les pages du wiki
 ```

@@ -2,11 +2,12 @@ name: Publish
 
 on:
   schedule:
-    # Every two hours, a little after the hour, when GitHub is less busy.
+    # A spare until the Worker in scheduler/ has its token. GitHub skips most of these runs.
     - cron: "17 */2 * * *"
   push:
     branches: [main]
     paths-ignore: ["**.md"]
+  # The Worker in scheduler/ starts it this way, every two hours.
   workflow_dispatch:
 
 permissions:
@@ -34,8 +35,9 @@ jobs:
 
       - run: npm ci
 
+      # A scheduled edition has new stories, not new code.
       - name: Check the code
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'push'
         run: npm run typecheck && npm run lint && npm run test
 
       # The last good copy of every feed, for when one is down.

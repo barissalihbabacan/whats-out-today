@@ -25,7 +25,7 @@ Todo lo que ha salido hoy y esta semana, en un solo lugar. El sitio reúne fuent
 | --- | --- | --- |
 | Cuentas | Ninguna en la primera versión. Los temas que sigues se guardan en el navegador. | Sin inicio de sesión, sin base de datos, y tus elecciones se quedan en tu dispositivo. |
 | Alojamiento | Cloudflare Pages, como sitio estático | Gratis para un sitio de este tamaño, y más adelante se puede añadir código de servidor. |
-| Actualizaciones | El sitio se vuelve a compilar de forma programada, al principio cada dos horas | Unas 360 compilaciones al mes en GitHub Actions, dentro de los minutos gratuitos. |
+| Actualizaciones | El sitio se vuelve a compilar de forma programada, al principio cada dos horas | Un pequeño Worker de Cloudflare inicia cada una, porque la programación de GitHub se salta ejecuciones. Unas 360 compilaciones al mes en GitHub Actions, dentro de los minutos gratuitos. |
 
 ## Ejecutarlo
 
@@ -84,6 +84,15 @@ gh variable set CLOUDFLARE_ACCOUNT_ID
 gh secret set CLOUDFLARE_API_TOKEN
 gh workflow run publish.yml
 ```
+
+5. Pon en marcha el reloj. Crea un token de GitHub de permisos detallados (fine-grained) solo para este repositorio, con un único permiso: Actions, Read and write. Después sube a tu cuenta el Worker de [`scheduler/`](scheduler/wrangler.jsonc) y dale el token (el segundo comando lo pide). Él inicia `publish.yml` cada dos horas:
+
+```bash
+npx wrangler deploy -c scheduler/wrangler.jsonc
+npx wrangler secret put GITHUB_TOKEN -c scheduler/wrangler.jsonc
+```
+
+Sus ejecuciones y errores están en el panel de Cloudflare, en la página del Worker. Cuando caduque el token, repite el segundo comando con uno nuevo. En tu propia copia, cambia antes `src/lib/repositoryUrl.ts`.
 
 Si la dirección no es `whats-out-today.pages.dev`, o cuando el sitio tenga su propio dominio, indícala con `gh variable set SITE_URL`, sin barra al final. De ella salen los enlaces para compartir y para los buscadores.
 
@@ -187,6 +196,7 @@ src/
 public/         imagen para compartir, iconos, cabeceras de caché y de seguridad
 scripts/        escribe el archivo de la edición y las políticas de contenido
 functions/      recibe el formulario de patrocinio en Cloudflare Pages
+scheduler/      el Worker de Cloudflare que inicia la publicación cada dos horas
 tests/          pruebas unitarias y sus fuentes de ejemplo
 wiki/           las páginas del wiki
 ```

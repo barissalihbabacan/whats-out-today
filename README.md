@@ -23,7 +23,7 @@ Everything that came out today and this week, in one place. The site collects RS
 | --- | --- | --- |
 | Accounts | None in the first version. Followed topics are kept in the browser. | No sign-in, no database, and your choices stay on your device. |
 | Hosting | Cloudflare Pages, as a static site | Free for a site of this size, and server code can be added later. |
-| Updates | The site is rebuilt on a schedule, every two hours to start | About 360 builds a month on GitHub Actions, within the free minutes. |
+| Updates | The site is rebuilt on a schedule, every two hours to start | A small Cloudflare Worker starts each one, because GitHub's own schedule skips runs. About 360 builds a month on GitHub Actions, within the free minutes. |
 
 ## Run it
 
@@ -82,6 +82,15 @@ gh variable set CLOUDFLARE_ACCOUNT_ID
 gh secret set CLOUDFLARE_API_TOKEN
 gh workflow run publish.yml
 ```
+
+5. Start the clock. Create a fine-grained GitHub token for this repository only, with one permission: Actions, Read and write. Then put the Worker in [`scheduler/`](scheduler/wrangler.jsonc) on your account and give it the token (the second command asks for it). It starts `publish.yml` every two hours:
+
+```bash
+npx wrangler deploy -c scheduler/wrangler.jsonc
+npx wrangler secret put GITHUB_TOKEN -c scheduler/wrangler.jsonc
+```
+
+Its runs and errors are in the Cloudflare dashboard, on the Worker's own page. When the token expires, run the second command again with a new one. In your own copy, change `src/lib/repositoryUrl.ts` first.
 
 If the address is not `whats-out-today.pages.dev`, or when the site gets its own domain, set it with `gh variable set SITE_URL`, without a slash at the end. Links for sharing and search engines are made from it.
 
@@ -185,6 +194,7 @@ src/
 public/         share image, icons, cache and security headers
 scripts/        writes the edition file and the content policies
 functions/      receives the sponsor form on Cloudflare Pages
+scheduler/      the Cloudflare Worker that starts publishing every two hours
 tests/          unit tests and their sample feeds
 wiki/           the pages of the wiki
 ```

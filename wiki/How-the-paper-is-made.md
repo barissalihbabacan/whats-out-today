@@ -25,7 +25,7 @@ After the build, every page gets a content policy that lists its own scripts. Th
 
 ## 5. The site is published
 
-GitHub Actions repeats all of this every two hours and uploads the result to Cloudflare Pages.
+Every two hours a small Cloudflare Worker, the one in `scheduler/`, tells GitHub Actions to do all of this again. The result is uploaded to Cloudflare Pages.
 
 ## What stays on the reader's device
 
