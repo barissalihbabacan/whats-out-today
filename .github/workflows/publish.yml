@@ -1,9 +1,6 @@
 name: Publish
 
 on:
-  schedule:
-    # A spare until the Worker in scheduler/ has its token. GitHub skips most of these runs.
-    - cron: "17 */2 * * *"
   push:
     branches: [main]
     paths-ignore: ["**.md"]
