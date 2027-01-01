@@ -213,13 +213,6 @@ export const feeds: readonly Feed[] = [
     section: "/economy/",
   },
   {
-    source: "ESPN",
-    site: "https://www.espn.com/",
-    url: "https://www.espn.com/espn/rss/news",
-    topic: Topic.Sports,
-    hasSummary: false,
-  },
-  {
     source: "Al Jazeera",
     site: "https://www.aljazeera.com/",
     url: "https://www.aljazeera.com/xml/rss/all.xml",
