@@ -17,7 +17,7 @@ The result is written to `.edition/edition.json`.
 
 Next.js turns that file into pages: the front page, one page for each story and the sponsor page. In a column, the sources take turns, so that a busy one does not push out the others.
 
-"Today" and "This week" depend on the reader's own clock and time zone. So the front page holds the whole week, and the browser chooses.
+"Today" is the last 24 hours, so that the page is not empty after midnight. "This week" is today and the six days before it. Both depend on the reader's own clock and time zone. So the front page holds the whole week, and the browser chooses.
 
 ## 4. The pages are protected
 

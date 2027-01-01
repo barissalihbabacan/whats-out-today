@@ -15,7 +15,7 @@ export function QuietTopics({ topics, period, onShowWeek }: QuietTopicsProps) {
 
   return (
     <p className={`${Typography.Control} ${Color.Faded} ${Rule.Thin} ${Spacing.Bar}`}>
-      {isToday ? "Nothing yet today in" : "Nothing this week in"} {names}.{" "}
+      {isToday ? "Nothing new today in" : "Nothing this week in"} {names}.{" "}
       {isToday && (
         <button type="button" onClick={onShowWeek} className="underline">
           See this week
